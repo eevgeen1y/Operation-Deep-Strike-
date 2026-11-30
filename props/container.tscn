@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://lyb8kxq4uj6y"]
+
+[ext_resource type="PackedScene" uid="uid://cmq6d3fbo3rin" path="res://assets/industrial/Container20ft.fbx" id="1_qpcoy"]
+[ext_resource type="Material" uid="uid://b4613m5owb2s6" path="res://assets/industrial/container_mat.tres" id="2_fn1gk"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vwlum"]
+size = Vector3(6, 2.6, 2.44)
+
+[node name="Container" type="StaticBody3D" unique_id=1109618543]
+
+[node name="Container20ft" parent="." unique_id=2079683716 instance=ExtResource("1_qpcoy")]
+
+[node name="petikemas" parent="Container20ft" index="1" unique_id=678974267]
+material_override = ExtResource("2_fn1gk")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=920259221]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3463984, 0)
+shape = SubResource("BoxShape3D_vwlum")
+
+[editable path="Container20ft"]

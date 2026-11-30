@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bj8utpnikbb4"]
+
+[ext_resource type="PackedScene" uid="uid://2wtsrp3tjrfo" path="res://props/Electric Towers.gltf" id="1_buonx"]
+
+[node name="Electric Towers" unique_id=2072620806 instance=ExtResource("1_buonx")]
+
+[node name="Tower_3" parent="." index="0" unique_id=116015189]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)

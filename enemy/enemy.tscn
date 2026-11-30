@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://dcvmdty4rjcg0"]
+
+[ext_resource type="Script" uid="uid://1xi3t4cnlexf" path="res://enemy/enemy.gd" id="1_2mvqj"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_vwlum"]
+radius = 0.35
+height = 1.8
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_vmpgv"]
+radius = 0.35
+height = 1.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_vwlum"]
+size = Vector3(0.1, 0.1, 0.3)
+
+[node name="Enemy" type="CharacterBody3D" unique_id=1298414473]
+script = ExtResource("1_2mvqj")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1387594379]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.905, 0)
+shape = SubResource("CapsuleShape3D_vwlum")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=913125345]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+mesh = SubResource("CapsuleMesh_vmpgv")
+
+[node name="Head" type="Node3D" parent="." unique_id=760649408]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Head" unique_id=155447953]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.335)
+mesh = SubResource("BoxMesh_vwlum")

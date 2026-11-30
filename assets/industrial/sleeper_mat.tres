@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dyytldwmopllj"]
+
+[ext_resource type="Texture2D" uid="uid://e0mo47w4fsea" path="res://assets/industrial/textures/Concrete.png" id="1_mginx"]
+[ext_resource type="Texture2D" uid="uid://d12cx370glwwh" path="res://assets/industrial/textures/Concrete_N.png" id="2_enckb"]
+
+[resource]
+albedo_color = Color(0.6039216, 0.6156863, 0.59607846, 1)
+albedo_texture = ExtResource("1_mginx")
+normal_enabled = true
+normal_texture = ExtResource("2_enckb")
+texture_filter = 0

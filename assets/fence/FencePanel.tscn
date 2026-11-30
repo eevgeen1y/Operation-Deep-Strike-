@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://byr2cqqqcv1tw"]
+
+[ext_resource type="PackedScene" uid="uid://dux3h5iep1vnj" path="res://assets/fence/ConcreteFence_LOD0.fbx" id="1_xgc80"]
+[ext_resource type="Texture2D" uid="uid://d2nuk3wnxtp71" path="res://assets/fence/texture/fence_d.tga" id="2_21881"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i62mk"]
+albedo_texture = ExtResource("2_21881")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vwlum"]
+size = Vector3(3, 2.9747071, 0.4)
+
+[node name="FencePanel" type="StaticBody3D" unique_id=1008488579]
+
+[node name="ConcreteFence_LOD0" parent="." unique_id=768603492 instance=ExtResource("1_xgc80")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.028096795, 0, 0.026441097)
+
+[node name="ConcreteFence_LOD0_001" parent="ConcreteFence_LOD0" index="0" unique_id=1525815579]
+material_override = SubResource("StandardMaterial3D_i62mk")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=450408056]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5501589, 0)
+shape = SubResource("BoxShape3D_vwlum")
+
+[editable path="ConcreteFence_LOD0"]

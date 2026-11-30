@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://bur61obr361xe"]
+
+[ext_resource type="Script" uid="uid://c7frqei3ky6eh" path="res://objects/wagon.gd" id="1_rm726"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vwlum"]
+size = Vector3(3, 3, 13)
+
+[sub_resource type="BoxMesh" id="BoxMesh_vwlum"]
+size = Vector3(3.07, 3, 13)
+
+[node name="Wagon" type="StaticBody3D" unique_id=315266744]
+script = ExtResource("1_rm726")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1611073305]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("BoxShape3D_vwlum")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1110800127]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+mesh = SubResource("BoxMesh_vwlum")

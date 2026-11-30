@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://b5fkp2udcjjug"]
+
+[ext_resource type="Script" uid="uid://deti0xxeissit" path="res://player/player.gd" id="1_oul6g"]
+[ext_resource type="Script" uid="uid://bntlm3gtt18sa" path="res://player/flashlight_fx.gd" id="2_g1dw6"]
+[ext_resource type="Script" uid="uid://e6srocumgmh8" path="res://player/weapons.gd" id="2_rkbax"]
+[ext_resource type="Script" uid="uid://2nbjy7br5wia" path="res://player/arms.gd" id="3_yw30f"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_vwlum"]
+margin = 0.9
+radius = 0.35
+height = 1.8
+
+[node name="PLAYER" type="CharacterBody3D" unique_id=1907232418]
+script = ExtResource("1_oul6g")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1109081325]
+shape = SubResource("CapsuleShape3D_vwlum")
+
+[node name="CeilingCheck" type="RayCast3D" parent="." unique_id=1255964051]
+target_position = Vector3(0, 0.805, 0)
+
+[node name="Head" type="Node3D" parent="." unique_id=532662728]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.535, 0)
+
+[node name="Flashlight" type="SpotLight3D" parent="Head" unique_id=60142655 node_paths=PackedStringArray("spill")]
+light_energy = 4.0
+light_volumetric_fog_energy = 0.0
+shadow_enabled = true
+shadow_bias = 0.1
+shadow_reverse_cull_face = true
+shadow_blur = 2.0
+spot_range = 17.0
+spot_angle = 8.0
+spot_angle_attenuation = 3.4822025
+script = ExtResource("2_g1dw6")
+spill = NodePath("FlashlightSpill")
+
+[node name="FlashlightSpill" type="SpotLight3D" parent="Head/Flashlight" unique_id=168364337]
+light_color = Color(1, 0.88017404, 0.7716201, 1)
+light_energy = 0.5
+light_volumetric_fog_energy = 0.0
+shadow_enabled = true
+shadow_bias = 0.1
+shadow_reverse_cull_face = true
+shadow_blur = 2.0
+spot_range = 15.0
+spot_angle = 12.0
+spot_angle_attenuation = 0.5
+
+[node name="Camera3D" type="Camera3D" parent="Head" unique_id=959449051]
+near = 0.03
+
+[node name="InteractRay" type="RayCast3D" parent="Head/Camera3D" unique_id=541699349]
+target_position = Vector3(0, 0, -2.5)
+collision_mask = 5
+
+[node name="Arms" type="Node3D" parent="Head" unique_id=476124528]
+script = ExtResource("3_yw30f")
+
+[node name="Weapons" type="Node" parent="." unique_id=664794346]
+script = ExtResource("2_rkbax")

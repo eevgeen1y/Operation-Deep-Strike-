@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://biueqfsttokst"]
+
+[ext_resource type="PackedScene" uid="uid://lyb8kxq4uj6y" path="res://props/container.tscn" id="1_46ug8"]
+[ext_resource type="Material" uid="uid://cnmcge445ycme" path="res://assets/industrial/container_orange_mat.tres" id="2_q12xd"]
+
+[node name="Container" unique_id=1109618543 instance=ExtResource("1_46ug8")]
+
+[node name="petikemas" parent="Container20ft" parent_id_path=PackedInt32Array(2079683716) index="1" unique_id=678974267]
+material_override = ExtResource("2_q12xd")
+
+[editable path="Container20ft"]

@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dbwvvtg1lahuy"]
+
+[ext_resource type="PackedScene" uid="uid://b7df6wgp4xymj" path="res://assets/industrial/barrier/bariyertext.glb" id="1_5k30m"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vwlum"]
+size = Vector3(2.9084473, 1.2800049, 0.8699951)
+
+[node name="barrier" type="StaticBody3D" unique_id=254241248]
+
+[node name="bariyertext" parent="." unique_id=308112143 instance=ExtResource("1_5k30m")]
+transform = Transform3D(0.57, 0, 0, 0, 0.57, 0, 0, 0, 0.57, -0.005575657, -1.1920929e-07, -0.21699762)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=351767372]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.019897461, 0.6526144, -0.22076416)
+shape = SubResource("BoxShape3D_vwlum")

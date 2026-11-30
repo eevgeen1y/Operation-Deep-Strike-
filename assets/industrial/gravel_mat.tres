@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bwf1qpsoge6uh"]
+
+[ext_resource type="Texture2D" uid="uid://cobbawpal67eo" path="res://assets/industrial/textures/Gravel.png" id="1_qukp0"]
+[ext_resource type="Texture2D" uid="uid://b8csnbtsgw7dh" path="res://assets/industrial/textures/Gravel_n.png" id="2_2gtgl"]
+
+[resource]
+albedo_color = Color(0.627451, 0.627451, 0.6039216, 1)
+albedo_texture = ExtResource("1_qukp0")
+normal_enabled = true
+normal_texture = ExtResource("2_2gtgl")
+uv1_scale = Vector3(0.3, 0.3, 0.3)
+uv1_triplanar = true
+texture_filter = 0

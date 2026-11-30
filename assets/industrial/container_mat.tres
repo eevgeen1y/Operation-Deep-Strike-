@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://b4613m5owb2s6"]
+
+[ext_resource type="Texture2D" uid="uid://cwc53l70q5nco" path="res://assets/industrial/textures/$R92PVOK.png" id="1_hf4gq"]
+[ext_resource type="Texture2D" uid="uid://b2a1qio1nc4pw" path="res://assets/industrial/textures/PetiKemas_kontener_Normal.png" id="2_okoy0"]
+
+[resource]
+albedo_texture = ExtResource("1_hf4gq")
+normal_enabled = true
+normal_texture = ExtResource("2_okoy0")
+texture_filter = 0
