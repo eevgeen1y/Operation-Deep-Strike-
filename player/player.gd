@@ -32,6 +32,8 @@ extends CharacterBody3D
 @export var cam_lag_max := 0.22      # мягкий предел, радианы     # как быстро камера догоняет
 @export var light_shake := 1.0        # сила дрожи фонарика при ходьбе
 
+@onready var body_anim: AnimationPlayer = $CharacterModel/character/AnimationPlayer
+
 var look_delta := Vector2.ZERO
 var cam_lag := Vector2.ZERO
 
@@ -58,6 +60,7 @@ func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	add_to_group("player")
 	cam.position = cam_offset
+	_make_animations_in_place()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -88,12 +91,12 @@ func _unhandled_input(event: InputEvent) -> void:
 func _physics_process(delta: float) -> void:
 	_update_crouch(delta)
 	_move(delta)
+	_update_body_animation()
 	_update_look_lag(delta)
 	_update_bob(delta)
 	_update_noise()
 	_update_hold(delta)
 	_update_carry()
-
 
 func _update_crouch(delta: float) -> void:
 	if Input.is_action_pressed("crouch"):
@@ -144,13 +147,17 @@ func _update_bob(delta: float) -> void:
 	var horizontal_speed := Vector2(velocity.x, velocity.z).length()
 	var shake_mult: float = 1.0 + maxf(stage - 3, 0.0) * 0.6
 	if is_on_floor() and horizontal_speed > 0.5:
-		bob_time += delta * horizontal_speed * 2.2
+		if body_anim.current_animation == "walk/mixamo_com" and body_anim.current_animation_length > 0.0:
+			var phase := body_anim.current_animation_position / body_anim.current_animation_length
+			bob_time += angle_difference(bob_time, phase * TAU)
+		else:
+			bob_time += delta * horizontal_speed * 2.2
 		var amp: float = (0.012 if crouching else (0.04 if sprinting else 0.022)) * shake_mult
 		if aiming:
 			amp *= 0.3
-		cam.position.y = cam_offset.y + -absf(sin(bob_time)) * amp * 1.0
-		cam.position.x = cam_offset.x + cos(bob_time * 0.5) * amp * 0.4
-		cam.rotation.z = sin(bob_time * 0.5) * 0.006 * shake_mult
+			cam.position.y = cam_offset.y - absf(sin(bob_time)) * amp
+			cam.position.x = cam_offset.x + cos(bob_time) * amp * 0.4
+			cam.rotation.z = sin(bob_time) * 0.006 * shake_mult
 	else:
 		cam.position = cam.position.lerp(cam_offset, delta * (20.0 if aiming else 10.0))
 		cam.rotation.z = lerp(cam.rotation.z, 0.0, delta * 10.0)
@@ -265,3 +272,56 @@ func _update_look_lag(delta: float) -> void:
 		sin(bob_time * 2.0) * 0.012 + sin(t * 23.0) * 0.003,
 		cos(bob_time) * 0.015 + sin(t * 19.0) * 0.003,
 		0.0) * k * light_shake
+
+func _update_body_animation() -> void:
+	var speed := Vector2(velocity.x, velocity.z).length()
+	var anim: String
+
+	if crouching:
+		anim = "crouch_idle/mixamo_com"
+
+	elif speed > 0.15:
+		anim = "walk/mixamo_com"
+
+	else:
+		anim = "idle/mixamo_com"
+
+	if body_anim.current_animation != anim:
+		body_anim.play(anim, 0.2)
+
+func _make_animations_in_place() -> void:
+	for lib_name in body_anim.get_animation_library_list():
+		var lib := body_anim.get_animation_library(lib_name)
+		var new_lib := AnimationLibrary.new()
+
+		for anim_name in lib.get_animation_list():
+			var anim := lib.get_animation(anim_name).duplicate() as Animation
+
+			if anim_name != "RESET":
+				for track in range(anim.get_track_count()):
+
+					if anim.track_get_type(track) != Animation.TYPE_POSITION_3D:
+						continue
+
+					var path := String(anim.track_get_path(track))
+
+					if not path.ends_with(":Hips"):
+						continue
+
+					if anim.track_get_key_count(track) == 0:
+						continue
+
+					var start: Vector3 = anim.track_get_key_value(track, 0)
+
+					for key in range(anim.track_get_key_count(track)):
+						var pos: Vector3 = anim.track_get_key_value(track, key)
+
+						pos.x = start.x
+						pos.z = start.z
+
+						anim.track_set_key_value(track, key, pos)
+
+			new_lib.add_animation(anim_name, anim)
+
+		body_anim.remove_animation_library(lib_name)
+		body_anim.add_animation_library(lib_name, new_lib)

@@ -340,7 +340,7 @@ func _process(delta: float) -> void:
 	walk_k = lerpf(walk_k, k_target, 1.0 - exp(-settle_rate * delta))
 	var bt: float = player.bob_time
 	var walk_calm := 1.0 - 0.5 * a
-	pos += Vector3(cos(bt * 0.5) * 0.012, (sin(bt * 2.0 - PI * 0.5) * 0.5 - 0.5) * 0.014, 0.0) * walk_k * walk_calm
+	pos += Vector3(cos(bt) * 0.012, (sin(bt * 2.0 - PI * 0.5) * 0.5 - 0.5) * 0.014, 0.0) * walk_k * walk_calm
 
 	# дрожь рук при тяжёлом ранении
 	if player.stage >= 4:
