@@ -25,6 +25,10 @@ window/size/window_height_override=810
 window/stretch/mode="viewport"
 window/vsync/vsync_mode=0
 
+[filesystem]
+
+import/blender/enabled=false
+
 [input]
 
 ui_left={

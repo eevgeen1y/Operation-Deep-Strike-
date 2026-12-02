@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://dxi747vkif45r"]
+
+[ext_resource type="PackedScene" uid="uid://xvi1ucqatd6r" path="res://objects/pcb1_3.glb" id="1_a13qf"]
+
+[node name="Node3D" type="Node3D" unique_id=2066870412]
+
+[node name="pcb1_3" parent="." unique_id=1166470372 instance=ExtResource("1_a13qf")]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0.01592791, 0, 0.22673297)
+
+[node name="pcb2_LOD0" parent="pcb1_3" index="0" unique_id=946355183]
+transform = Transform3D(0.31107756, 0, -0.9503846, 0, 1, 0, 0.9503846, 0, 0.31107756, 1.8626311, 0, -0.16528916)
+
+[editable path="pcb1_3"]

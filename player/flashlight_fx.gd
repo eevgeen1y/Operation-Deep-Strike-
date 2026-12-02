@@ -6,6 +6,14 @@ extends SpotLight3D
 @export var bounce_strength := 0.15     # яркость отскока от стены
 @export var bounce_color := Color(1.0, 0.85, 0.65)
 
+@export_group("Свечение фонарика")
+@export var glow_size := 0.09
+@export var glow_strength := 1.5
+@export var glow_offset := Vector3(0, 0, -0.03)
+
+var glow: MeshInstance3D
+var glow_mat: ShaderMaterial
+
 var bounce: OmniLight3D
 var was_on := true
 var stutter_left := 0.0
@@ -28,6 +36,7 @@ func _ready() -> void:
 	bounce.shadow_enabled = false
 	bounce.top_level = true            # двигаем в мировых координатах
 	add_child(bounce)
+	_build_glow()
 
 
 func _make_lens_texture() -> ImageTexture:
@@ -72,6 +81,11 @@ func _process(delta: float) -> void:
 		mult = 0.92 + randf() * 0.08      # на бегу чуть «плавает»
 
 	light_energy = base_energy * mult
+	if glow:
+		glow.visible = visible
+		glow_mat.set_shader_parameter(
+			"strength", glow_strength * mult
+		)
 	if spill:
 		spill.light_energy = spill_energy * mult
 		spill.visible = visible
@@ -107,3 +121,54 @@ func _update_bounce(mult: float, delta: float) -> void:
 	bounce.light_energy = lerpf(
 		bounce.light_energy, target_energy, 1.0 - exp(-bounce_fade * delta))
 	bounce.visible = bounce.light_energy > 0.01
+
+func _build_glow() -> void:
+	var quad := QuadMesh.new()
+	quad.size = Vector2(glow_size, glow_size)
+
+	var shader := Shader.new()
+	shader.code = """
+shader_type spatial;
+render_mode unshaded, blend_add, depth_draw_never, cull_disabled;
+
+uniform float strength = 1.5;
+
+void vertex() {
+	MODELVIEW_MATRIX = VIEW_MATRIX * mat4(
+		INV_VIEW_MATRIX[0],
+		INV_VIEW_MATRIX[1],
+		INV_VIEW_MATRIX[2],
+		MODEL_MATRIX[3]
+	);
+}
+
+void fragment() {
+	float r = length(UV - vec2(0.5)) * 2.0;
+
+	float core = exp(-r * r * 45.0);
+	float halo = exp(-r * r * 8.0) * 0.25;
+	float fade = 1.0 - smoothstep(0.5, 0.95, r);
+
+	float a = (core + halo) * fade * strength;
+
+	if (a < 0.005) {
+		discard;
+	}
+
+	ALBEDO = vec3(1.0, 0.92, 0.8);
+	ALPHA = clamp(a, 0.0, 1.0);
+}
+"""
+
+	glow_mat = ShaderMaterial.new()
+	glow_mat.shader = shader
+	glow_mat.set_shader_parameter("strength", glow_strength)
+
+	glow = MeshInstance3D.new()
+	glow.name = "FlashlightGlow"
+	glow.mesh = quad
+	glow.material_override = glow_mat
+	glow.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+	add_child(glow)
+	glow.position = glow_offset

@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://dkcy6f6hdmg1u"]
+
+[node name="PistolS" type="Node3D" unique_id=945333710]
+
+[node name="GripR" type="Marker3D" parent="." unique_id=53856766]
+
+[node name="GripL" type="Marker3D" parent="." unique_id=1877570450]
+
+[node name="Muzzle" type="Marker3D" parent="." unique_id=1719240309]
+
+[node name="LightMount" type="Marker3D" parent="." unique_id=1510325896]

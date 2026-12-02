@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://bolx2nnldmckq"]
+
+[node name="Knife" type="Node3D" unique_id=1443762366]
+
+[node name="GripR" type="Marker3D" parent="." unique_id=1962494542]
+
+[node name="GripL" type="Marker3D" parent="." unique_id=585210573]
+
+[node name="Muzzle" type="Marker3D" parent="." unique_id=493788974]
+
+[node name="LightMount" type="Marker3D" parent="." unique_id=1053696053]

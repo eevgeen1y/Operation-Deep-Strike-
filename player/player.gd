@@ -10,13 +10,13 @@ extends CharacterBody3D
 
 @export_group("Камера")
 @export var mouse_sens := 0.002
-@export var cam_offset := Vector3(-0.09, 0.07, -0.05)
+@export var cam_offset := Vector3.ZERO
 
 @export_group("Приседание")
 @export var stand_height := 1.8
 @export var crouch_height := 1.1
-@export var eye_stand := 1.6
-@export var eye_crouch := 0.95
+@export var eye_stand := 1.28
+@export var eye_crouch := 0.63
 @export var crouch_smooth := 10.0
 
 @onready var head: Node3D = $Head
@@ -25,11 +25,11 @@ extends CharacterBody3D
 @onready var ceiling: RayCast3D = $CeilingCheck
 @onready var interact_ray: RayCast3D = $Head/Camera3D/InteractRay
 @onready var flashlight: SpotLight3D = $Head/Flashlight
-@onready var flashlight_spill: SpotLight3D = $Head/Flashlight/FlashlightSpill
-
+@onready var flashlight_spill: SpotLight3D = $Head/FlashlightSpill
 @export_group("Фонарик и инерция камеры")
-@export var cam_lag_amount := 0.8     # сила отставания камеры
-@export var cam_lag_speed := 7.0      # как быстро камера догоняет
+@export var cam_lag_amount := 1.0    # 1.0 = камера на старте поворота полностью отстаёт от рук
+@export var cam_lag_speed := 7.0     # меньше = камера догоняет дольше
+@export var cam_lag_max := 0.22      # мягкий предел, радианы     # как быстро камера догоняет
 @export var light_shake := 1.0        # сила дрожи фонарика при ходьбе
 
 var look_delta := Vector2.ZERO
@@ -57,6 +57,7 @@ func _ready() -> void:
 	capsule = col.shape as CapsuleShape3D
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	add_to_group("player")
+	cam.position = cam_offset
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -144,16 +145,15 @@ func _update_bob(delta: float) -> void:
 	var shake_mult: float = 1.0 + maxf(stage - 3, 0.0) * 0.6
 	if is_on_floor() and horizontal_speed > 0.5:
 		bob_time += delta * horizontal_speed * 2.2
-	var amp: float = (0.02 if crouching else (0.06 if sprinting else 0.04)) * shake_mult
-	if aiming:
-		amp *= 0.3
-		cam.position.y = sin(bob_time) * amp
-		cam.position.x = cos(bob_time * 0.5) * amp * 0.6
-		cam.rotation.z = sin(bob_time * 0.5) * 0.008 * shake_mult
+		var amp: float = (0.012 if crouching else (0.04 if sprinting else 0.022)) * shake_mult
+		if aiming:
+			amp *= 0.3
+		cam.position.y = cam_offset.y + -absf(sin(bob_time)) * amp * 1.0
+		cam.position.x = cam_offset.x + cos(bob_time * 0.5) * amp * 0.4
+		cam.rotation.z = sin(bob_time * 0.5) * 0.006 * shake_mult
 	else:
-		cam.position = cam.position.lerp(Vector3.ZERO, delta * 10.0)
+		cam.position = cam.position.lerp(cam_offset, delta * (20.0 if aiming else 10.0))
 		cam.rotation.z = lerp(cam.rotation.z, 0.0, delta * 10.0)
-
 	# дрожь камеры, когда ранен тяжело
 	var tremor := 0.0
 	if stage == 4:
@@ -247,19 +247,21 @@ func _can_stand() -> bool:
 	return not test_move(global_transform, Vector3.UP * extra)
 
 func _update_look_lag(delta: float) -> void:
-	# камера отстаёт от поворота, потом догоняет
-	cam_lag.x = clampf(cam_lag.x + look_delta.y * cam_lag_amount, -0.12, 0.12)
-	cam_lag.y = clampf(cam_lag.y + look_delta.x * cam_lag_amount, -0.12, 0.12)
+	var lag_k := 0.35 if aiming else 1.0
+	cam_lag += Vector2(look_delta.y, look_delta.x) * cam_lag_amount * lag_k
 	look_delta = Vector2.ZERO
-	cam_lag = cam_lag.lerp(Vector2.ZERO, 1.0 - exp(-cam_lag_speed * delta))
-
+	# возврат без рывков, одинаковый на любом FPS
+	cam_lag *= exp(-cam_lag_speed * delta)
+	# мягкий предел вместо жёсткого обрезания
+	cam_lag = Vector2(
+		cam_lag_max * tanh(cam_lag.x / cam_lag_max),
+		cam_lag_max * tanh(cam_lag.y / cam_lag_max))
 	# дрожь фонарика при ходьбе
 	var spd := Vector2(velocity.x, velocity.z).length()
 	var k := clampf(spd / walk_speed, 0.0, 1.7) if is_on_floor() else 0.0
 	var t := Time.get_ticks_msec() / 1000.0
+	@warning_ignore("unused_variable")
 	var shake := Vector3(
 		sin(bob_time * 2.0) * 0.012 + sin(t * 23.0) * 0.003,
 		cos(bob_time) * 0.015 + sin(t * 19.0) * 0.003,
 		0.0) * k * light_shake
-	flashlight.rotation = flashlight.rotation.lerp(shake, 1.0 - exp(-20.0 * delta))
-	flashlight_spill.rotation = flashlight.rotation
