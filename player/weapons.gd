@@ -26,6 +26,7 @@ var fire_cd := 0.0
 var reloading := false
 var reload_left := 0.0
 var recoil_accum := 0.0
+var fps_rig: Node
 
 
 func _ready() -> void:
@@ -35,6 +36,7 @@ func _ready() -> void:
 			spares.append(int(GUNS[id]["mag"]))
 		ammo[id] = {"mag": int(GUNS[id]["mag"]), "spares": spares}
 	await get_tree().process_frame
+	fps_rig = player.find_child("FPSRig", true, false)
 	_update_hud()
 
 
@@ -85,6 +87,9 @@ func _switch(id: String) -> void:
 
 
 func _fire() -> void:
+	var use_fps_rig: bool = current == "rifle" and is_instance_valid(fps_rig) and fps_rig.has_method("get_fire_basis")
+	if use_fps_rig and fps_rig.has_method("can_fire") and not bool(fps_rig.call("can_fire")):
+		return
 	var w: Dictionary = GUNS[current]
 	fire_cd = w["rate"]
 
@@ -96,6 +101,8 @@ func _fire() -> void:
 
 	var a: Dictionary = ammo[current]
 	if a["mag"] <= 0:
+		if a["spares"].is_empty():
+			get_tree().call_group("weapon_audio", "on_dry_fire")
 		_start_reload()
 		return
 	a["mag"] -= 1
@@ -112,16 +119,27 @@ func _fire() -> void:
 	else:
 		spread *= 1.4     # от бедра стрелять заметно хуже
 
-	var dir: Vector3 = cam.global_transform.basis * Vector3(
+	# Для нового рига и его игровой стрельбы используется одна ориентация.
+	var fire_basis: Basis = cam.global_transform.basis.orthonormalized()
+	if use_fps_rig:
+		fire_basis = fps_rig.call("get_fire_basis")
+	var dir: Vector3 = fire_basis * Vector3(
 		randf_range(-spread, spread), randf_range(-spread, spread), -1.0)
 	_apply_hit(_cast(dir.normalized(), w["range"]), w["damage"], not w["loud"])
 
 	# отдача
 	var kick: float = w["recoil"] * (1.0 + maxf(player.stage - 3, 0.0) * 0.3)
-	head.rotation.x = clampf(head.rotation.x + kick, deg_to_rad(-85), deg_to_rad(85))
-	recoil_accum += kick * 0.6
+	# У нового автомата отдача принадлежит FPSRig. Не поворачиваем
+	# повторно Head и тело: иначе два независимых направления расходятся.
+	if not use_fps_rig:
+		head.rotation.x += kick
+		if player.has_method("_clamp_look_pitch"):
+			player.call("_clamp_look_pitch")
+		else:
+			head.rotation.x = clampf(head.rotation.x, deg_to_rad(-85), deg_to_rad(85))
+		recoil_accum += kick * 0.6
+		player.rotate_y(randf_range(-kick, kick) * 0.4)
 	get_tree().call_group("arms", "on_fire", kick)
-	player.rotate_y(randf_range(-kick, kick) * 0.4)
 
 	# шум выстрела
 	if w["loud"]:
@@ -186,6 +204,10 @@ func _update_hud() -> void:
 
 func _update_aim() -> void:
 	var w: Dictionary = GUNS[current]
-	player.aiming = Input.is_action_pressed("aim") and not w["melee"] \
+	var requested: bool = (InputMap.has_action(&"aim") and Input.is_action_pressed(&"aim")) or Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT)
+	player.aiming = requested and not w["melee"] \
 		and not reloading and not player.dead and player.carried == null \
 		and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED
+
+	if player.aiming and current == "rifle" and is_instance_valid(fps_rig) and fps_rig.has_method("can_aim"):
+		player.aiming = bool(fps_rig.call("can_aim"))

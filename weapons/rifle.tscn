@@ -20,23 +20,23 @@ bolt_travel = 0.15
 [node name="ak47" parent="." unique_id=705625444 instance=ExtResource("1_80f5w")]
 transform = Transform3D(-0.14500001, 0, -1.2676304e-08, 0, 0.14500001, 0, 1.2676304e-08, 0, -0.14500001, -0.010504633, -0.25285706, -0.06103444)
 
-[node name="Bolt" parent="ak47" index="0" unique_id=1067456779]
+[node name="Bolt" parent="ak47" index="0" unique_id=17414532]
 transform = Transform3D(0.145, 2.6645353e-15, 0, 0, -6.3381513e-09, -0.145, -2.6645353e-15, 0.145, -6.3381513e-09, -1.1736281e-07, 0.21036506, 1.342474)
 material_override = SubResource("StandardMaterial3D_5lqfb")
 
-[node name="Magazine" parent="ak47" index="1" unique_id=912032017]
+[node name="Magazine" parent="ak47" index="1" unique_id=1677346406]
 transform = Transform3D(0.145, 0, 0, 0, -6.3381513e-09, -0.145, 0, 0.145, -6.3381513e-09, 0, 0, 0)
 material_override = SubResource("StandardMaterial3D_6ln0v")
 
-[node name="rdmobj00_002" parent="ak47" index="2" unique_id=1774345776]
+[node name="rdmobj00_002" parent="ak47" index="2" unique_id=1949138879]
 transform = Transform3D(0.145, 0, 0, 0, -6.3381513e-09, -0.145, 0, 0.145, -6.3381513e-09, 0, 0, 0)
 material_override = SubResource("StandardMaterial3D_d0db0")
 
 [node name="GripR" type="Marker3D" parent="." unique_id=144164975]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.069905356, -0.013081789)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03, -0.05, 0.04)
 
 [node name="GripL" type="Marker3D" parent="." unique_id=1943068874]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.014038384, -0.30344716)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.03, -0.07, -0.3)
 
 [node name="Muzzle" type="Marker3D" parent="." unique_id=2097270186]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.010440201, -0.67366254)

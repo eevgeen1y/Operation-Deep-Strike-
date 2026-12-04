@@ -129,7 +129,7 @@ buffer = PackedFloat32Array(-0.17273535, -0.0028258248, 0.98496425, -1.3462714, 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1354848566]
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 60.17633, -67.46295)
 light_color = Color(0.49803922, 0.60784316, 0.8156863, 1)
-light_energy = 0.3
+light_energy = 5.824
 light_indirect_energy = 3.851
 light_volumetric_fog_energy = 0.0
 shadow_enabled = true

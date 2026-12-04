@@ -1,0 +1,211 @@
+[gd_scene format=3 uid="uid://b5fkp2udcjjug"]
+
+[ext_resource type="Script" uid="uid://deti0xxeissit" path="res://player/player.gd" id="1_oul6g"]
+[ext_resource type="Script" uid="uid://bntlm3gtt18sa" path="res://player/flashlight_fx.gd" id="2_g1dw6"]
+[ext_resource type="PackedScene" uid="uid://dbx6l786r0j5u" path="res://assets/characters/swat/character.glb" id="2_qjkh3"]
+[ext_resource type="Script" uid="uid://e6srocumgmh8" path="res://player/weapons.gd" id="2_rkbax"]
+[ext_resource type="AnimationLibrary" uid="uid://cl4vndfakabiw" path="res://assets/characters/swat/animations/Walk Crouching Backward.fbx" id="3_32hag"]
+[ext_resource type="Script" uid="uid://u2djqnmnugcv" path="res://player/fps_rig.gd" id="3_bjvpn"]
+[ext_resource type="AnimationLibrary" uid="uid://dfm3k22y7tnhs" path="res://assets/characters/swat/animations/crouch_idle.fbx" id="3_boad6"]
+[ext_resource type="AnimationLibrary" uid="uid://ctq83sm2cdj6x" path="res://assets/characters/swat/animations/idle.fbx" id="3_g6k8r"]
+[ext_resource type="PackedScene" uid="uid://hitp56ln0c86" path="res://assets/weapons/ak47/fps_ak-74m_animations/scene.gltf" id="3_x7c3f"]
+[ext_resource type="AnimationLibrary" uid="uid://d0sfdp1sfuw04" path="res://assets/characters/swat/animations/crouch_left.fbx" id="5_tqiix"]
+[ext_resource type="AnimationLibrary" uid="uid://cwc52xckxpkme" path="res://assets/characters/swat/animations/crouch_right.fbx" id="6_e7oew"]
+[ext_resource type="AnimationLibrary" uid="uid://baov3efj2og43" path="res://assets/characters/swat/animations/walk_back.fbx" id="6_hg6s5"]
+[ext_resource type="AnimationLibrary" uid="uid://ddam34j4klhsx" path="res://assets/characters/swat/animations/walk_left.fbx" id="7_8t03j"]
+[ext_resource type="AnimationLibrary" uid="uid://cuyra4oi7p5t4" path="res://assets/characters/swat/animations/crouch_walk.fbx" id="7_c35mf"]
+[ext_resource type="AnimationLibrary" uid="uid://u7m5pknxuuw7" path="res://assets/characters/swat/animations/run.fbx" id="9_65viv"]
+[ext_resource type="AnimationLibrary" uid="uid://dkm6o8302g3fn" path="res://assets/characters/swat/animations/jump_down.fbx" id="9_x7c3f"]
+[ext_resource type="AnimationLibrary" uid="uid://stqv6xg7fnwo" path="res://assets/characters/swat/animations/jump_forward.fbx" id="10_bjvpn"]
+[ext_resource type="AnimationLibrary" uid="uid://bbsl5c3rjdfr" path="res://assets/characters/swat/animations/Walk Forward.fbx" id="10_x7c3f"]
+[ext_resource type="AnimationLibrary" uid="uid://dd3l0gp2x240a" path="res://assets/characters/swat/animations/jump_loop.fbx" id="11_s7qer"]
+[ext_resource type="AnimationLibrary" uid="uid://cdapmgo4j1r0c" path="res://assets/characters/swat/animations/jump_up.fbx" id="12_g4c7l"]
+[ext_resource type="AnimationLibrary" uid="uid://cltokkcfnuyjw" path="res://assets/characters/swat/animations/walk_right.fbx" id="13_bjvpn"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_vwlum"]
+margin = 0.9
+radius = 0.35
+height = 1.8
+
+[sub_resource type="Animation" id="Animation_bjvpn"]
+length = 0.001
+
+[sub_resource type="Animation" id="Animation_x7c3f"]
+resource_name = "grip_rifle"
+length = 0.1
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_bjvpn"]
+_data = {
+&"RESET": SubResource("Animation_bjvpn"),
+&"grip_rifle": SubResource("Animation_x7c3f")
+}
+
+[node name="PLAYER" type="CharacterBody3D" unique_id=1907232418]
+script = ExtResource("1_oul6g")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1109081325]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0.9092115, 0)
+shape = SubResource("CapsuleShape3D_vwlum")
+
+[node name="CeilingCheck" type="RayCast3D" parent="." unique_id=1255964051]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0.9271412, 0)
+target_position = Vector3(0, 0.805, 0)
+
+[node name="CharacterModel" type="Node3D" parent="." unique_id=861646602]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04763502, 0)
+
+[node name="character" parent="CharacterModel" unique_id=1051983585 instance=ExtResource("2_qjkh3")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="GeneralSkeleton" parent="CharacterModel/character/SWAT" parent_id_path=PackedInt32Array(1051983585, 999156490) index="1" unique_id=2092030726]
+bones/0/position = Vector3(-0.011004353, 0.8973501, 0.005246913)
+bones/0/rotation = Quaternion(-0.056791324, -0.46088782, -0.0088776825, 0.8855949)
+bones/1/rotation = Quaternion(0.13771717, 0.1750688, 0.96911055, -0.10587613)
+bones/2/rotation = Quaternion(-0.032656364, 0.9622032, -0.2392702, 0.12589069)
+bones/3/rotation = Quaternion(-0.05114701, 0.723371, -0.68625724, 0.056298777)
+bones/4/rotation = Quaternion(-0.0008678629, 0.99999607, 0.0018182993, -0.0019518421)
+bones/6/rotation = Quaternion(-0.19232629, 0.14393029, 0.9590541, 0.15003349)
+bones/7/rotation = Quaternion(0.037386473, 0.9475486, -0.31651816, -0.023876758)
+bones/8/rotation = Quaternion(0.079370774, 0.628917, -0.77207947, -0.045356415)
+bones/9/rotation = Quaternion(-0.018720562, 0.99953306, -0.011868151, -0.021035431)
+bones/11/rotation = Quaternion(0.04599112, 0.004253543, 0.0033823033, 0.9989271)
+bones/12/rotation = Quaternion(0.042718135, 0.0096570505, 0.0030295753, 0.9990359)
+bones/13/rotation = Quaternion(0.35835356, 0.5329867, 0.65115315, -0.4043607)
+bones/14/rotation = Quaternion(0.053483605, 0.8307575, -0.50432146, 0.22943749)
+bones/15/rotation = Quaternion(0.67906487, -0.72507983, -0.07581241, -0.08592225)
+bones/16/rotation = Quaternion(0.081082396, 0.51806414, 0.02853193, 0.8510118)
+bones/17/rotation = Quaternion(0.1806818, 0.08329417, -0.0038728714, 0.9800006)
+bones/18/rotation = Quaternion(0.24565054, -4.3213367e-07, -0.025173843, 0.9690315)
+bones/19/rotation = Quaternion(0.24643202, -3.1292439e-07, -0.025254011, 0.96883106)
+bones/21/rotation = Quaternion(0.17982957, 0.08903624, -0.00030732155, 0.97966003)
+bones/22/rotation = Quaternion(0.38814908, -3.874302e-07, -0.03977689, 0.9207378)
+bones/23/rotation = Quaternion(0.37232447, -6.854534e-07, -0.038155228, 0.927318)
+bones/25/rotation = Quaternion(0.057483874, -0.069894694, -0.010064154, 0.99584585)
+bones/26/rotation = Quaternion(0.43312728, -6.705523e-07, -0.044385914, 0.90023935)
+bones/27/rotation = Quaternion(0.27413824, -4.917384e-07, -0.028093252, 0.9612799)
+bones/29/rotation = Quaternion(0.15596469, 0.010911227, -0.0010716916, 0.9877019)
+bones/30/rotation = Quaternion(0.5639227, -8.6426746e-07, -0.05778996, 0.8238032)
+bones/31/rotation = Quaternion(0.28520858, 0.019715995, -0.09367785, 0.9536728)
+bones/33/rotation = Quaternion(-0.14274718, 0.6877058, 0.17226203, 0.690659)
+bones/34/rotation = Quaternion(0.10937962, 0.053407528, 0.016430678, 0.99242824)
+bones/35/rotation = Quaternion(-0.14734213, -0.1424262, -0.15618399, 0.9662359)
+bones/37/rotation = Quaternion(0.022039415, 0.048638348, -0.0005365103, 0.9985732)
+bones/38/rotation = Quaternion(-0.0008207932, 0.31938913, -0.054067466, 0.9460797)
+bones/40/rotation = Quaternion(0.3604449, -0.53273547, -0.6242688, -0.44335198)
+bones/41/position = Vector3(-0.01, 0.132, -0.04)
+bones/41/rotation = Quaternion(-0.36939, 0.824525, -0.346012, -0.002383)
+bones/41/scale = Vector3(1.0000002, 1.0000001, 1.0000002)
+bones/42/position = Vector3(0.014, 0.237, -0.03)
+bones/42/rotation = Quaternion(0.80697, 0.71784, -0.345314, 0.731977)
+bones/42/scale = Vector3(1.0000002, 0.99999994, 0.9999999)
+bones/43/position = Vector3(0.033, 0.202, 0.043)
+bones/43/rotation = Quaternion(0.09987514, -0.5950188, -0.15674344, 0.7819266)
+bones/43/scale = Vector3(0.99999994, 0.99999976, 0.9999998)
+bones/44/rotation = Quaternion(0.04493511, -0.00081756694, 0.05096652, 0.9976886)
+bones/45/rotation = Quaternion(0.10052398, -7.45058e-08, 0.008188932, 0.994901)
+bones/46/rotation = Quaternion(0.28847107, -1.043081e-07, 0.023499602, 0.95720017)
+bones/48/rotation = Quaternion(0.006464614, -0.031608485, 0.10549132, 0.9938967)
+bones/49/rotation = Quaternion(0.78051996, 1.490116e-07, 0.06358304, 0.62188894)
+bones/50/rotation = Quaternion(0.58085567, -1.04308114e-07, 0.047317825, 0.8126301)
+bones/52/rotation = Quaternion(0.042568985, 0.15521003, 0.085925646, 0.9832164)
+bones/53/rotation = Quaternion(0.7297351, -1.0244547e-08, 0.05944609, 0.68114096)
+bones/54/rotation = Quaternion(0.6238807, -2.9802315e-08, 0.05082308, 0.7798653)
+bones/56/rotation = Quaternion(0.09111109, 0.11369051, 0.10050378, 0.98421144)
+bones/57/rotation = Quaternion(0.8366656, 4.6938652e-07, 0.06815689, 0.543457)
+bones/58/rotation = Quaternion(0.6330091, -8.5681656e-08, 0.05156656, 0.772425)
+bones/60/rotation = Quaternion(-0.1986853, -0.7678929, -0.18341117, 0.58071077)
+bones/61/rotation = Quaternion(0.17845143, -0.0725748, -0.010144889, 0.98121613)
+bones/62/rotation = Quaternion(0.2174198, -0.09239882, 0.12059432, 0.9641826)
+
+[node name="ArmsMesh" parent="CharacterModel/character/SWAT/GeneralSkeleton" index="0" unique_id=1910943228]
+visible = false
+
+[node name="HeadMesh" parent="CharacterModel/character/SWAT/GeneralSkeleton" index="1" unique_id=416002141]
+visible = false
+
+[node name="TorsoMesh" parent="CharacterModel/character/SWAT/GeneralSkeleton" index="3" unique_id=512462216]
+visible = false
+
+[node name="ChestSocket" type="BoneAttachment3D" parent="CharacterModel/character/SWAT/GeneralSkeleton" index="4" unique_id=599246391]
+transform = Transform3D(0.5974182, -0.08326025, -0.79759586, 0.049364846, 0.9965276, -0.06705109, 0.8004091, 0.00068436563, 0.59945387, 0.0089567825, 1.1694652, -0.022366766)
+bone_name = "Chest"
+bone_idx = 12
+
+[node name="FPSRig" type="Node3D" parent="CharacterModel/character/SWAT/GeneralSkeleton/ChestSocket" unique_id=655135347]
+transform = Transform3D(0.2256695, -0.011446564, 0.29298678, 0.0017877251, 0.36976457, 0.013068878, -0.2932061, -0.006555401, 0.22558105, -0.0002821684, 0.045988202, 0.3371706)
+script = ExtResource("3_bjvpn")
+aim_sight_offset = Vector3(0, 0, -0.18)
+
+[node name="AnimatedArms" parent="CharacterModel/character/SWAT/GeneralSkeleton/ChestSocket/FPSRig" unique_id=1561037021 instance=ExtResource("3_x7c3f")]
+
+[node name="ADSSight" type="Marker3D" parent="CharacterModel/character/SWAT/GeneralSkeleton/ChestSocket/FPSRig" unique_id=830066814]
+transform = Transform3D(0.99984545, -0.0016841423, 0.017452303, 0.0017453126, 0.9999924, -0.0034906622, -0.017446272, 0.0035205502, 0.9998411, -0.07669479, 0.38243794, 0.5915841)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CharacterModel/character" unique_id=929774284]
+libraries/ = SubResource("AnimationLibrary_bjvpn")
+libraries/crouch_back = ExtResource("3_32hag")
+libraries/crouch_idle = ExtResource("3_boad6")
+libraries/crouch_left = ExtResource("5_tqiix")
+libraries/crouch_right = ExtResource("6_e7oew")
+libraries/crouch_walk = ExtResource("7_c35mf")
+libraries/idle = ExtResource("3_g6k8r")
+libraries/jump_down = ExtResource("9_x7c3f")
+libraries/jump_forward = ExtResource("10_bjvpn")
+libraries/jump_loop = ExtResource("11_s7qer")
+libraries/jump_up = ExtResource("12_g4c7l")
+libraries/run = ExtResource("9_65viv")
+libraries/walk = ExtResource("10_x7c3f")
+libraries/walk_back = ExtResource("6_hg6s5")
+libraries/walk_left = ExtResource("7_8t03j")
+libraries/walk_right = ExtResource("13_bjvpn")
+
+[node name="AnimationTree" type="AnimationTree" parent="CharacterModel/character" unique_id=1617129899]
+active = false
+anim_player = NodePath("../AnimationPlayer")
+
+[node name="Head" type="Node3D" parent="." unique_id=532662728]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05878348, 1.6974058, -0.049653217)
+
+[node name="Flashlight" type="SpotLight3D" parent="Head" unique_id=60142655 node_paths=PackedStringArray("spill")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, -0.2, 0)
+light_energy = 6.0
+light_indirect_energy = 5.0
+light_volumetric_fog_energy = 0.0
+shadow_enabled = true
+shadow_bias = 0.1
+shadow_reverse_cull_face = true
+shadow_blur = 2.0
+spot_range = 25.0
+spot_angle = 5.0
+spot_angle_attenuation = 3.4822025
+script = ExtResource("2_g1dw6")
+spill = NodePath("../FlashlightSpill")
+bounce_color = Color(0.9999998, 0.91685855, 0.80767846, 1)
+
+[node name="FlashlightSpill" type="SpotLight3D" parent="Head" unique_id=168364337]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, -0.19999999, 0)
+light_color = Color(1, 0.88017404, 0.7716201, 1)
+light_energy = 0.5
+light_volumetric_fog_energy = 0.0
+shadow_enabled = true
+shadow_bias = 0.1
+shadow_reverse_cull_face = true
+shadow_blur = 2.0
+spot_range = 15.0
+spot_angle = 10.0
+spot_angle_attenuation = 0.5
+
+[node name="Camera3D" type="Camera3D" parent="Head" unique_id=959449051]
+fov = 90.0
+near = 0.001
+
+[node name="InteractRay" type="RayCast3D" parent="Head/Camera3D" unique_id=541699349]
+target_position = Vector3(0, 0, -2.5)
+collision_mask = 5
+
+[node name="Arms" type="Node3D" parent="Head" unique_id=476124528]
+
+[node name="Weapons" type="Node" parent="." unique_id=664794346]
+script = ExtResource("2_rkbax")
+
+[editable path="CharacterModel/character"]

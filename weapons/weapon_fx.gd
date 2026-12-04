@@ -8,7 +8,9 @@ extends Node3D
 @export var mag_dir := Vector3(0, -1, 0.35) # магазин выходит вниз и чуть назад
 @export var flash_color := Color(1.0, 0.7, 0.35)
 @export var flash_size := 0.22
-@export var flash_light_energy := 5.0
+@export var flash_light_energy := 1.2
+@export var flash_light_range := 3.0
+@export_range(0.0, 1.0, 0.05) var flash_light_specular := 0.05
 
 var busy := false
 var muzzle: Node3D
@@ -43,7 +45,7 @@ func _build_flash() -> void:
 	var sh := Shader.new()
 	sh.code = """
 shader_type spatial;
-render_mode unshaded, blend_add, depth_draw_never, cull_disabled, depth_test_disabled;
+render_mode unshaded, blend_mix, depth_draw_never, cull_disabled;
 uniform vec4 col : source_color;
 uniform float intensity = 1.0;
 uniform float rot = 0.0;
@@ -61,7 +63,12 @@ void fragment() {
 	float star = pow(abs(cos(a * 2.5)), 24.0) * exp(-r * 2.2);
 	float rays = pow(abs(cos(a * 5.0 + 1.0)), 30.0) * exp(-r * 3.5) * 0.6;
 	float v = (core * 1.3 + star + rays) * (1.0 - smoothstep(0.75, 1.0, r));
-	ALBEDO = col.rgb * v * intensity;
+	float opacity = clamp(v * intensity, 0.0, 1.0);
+	if (opacity < 0.002) {
+		discard;
+	}
+	ALBEDO = mix(col.rgb, vec3(1.0), clamp(core * intensity, 0.0, 1.0));
+	ALPHA = opacity;
 }
 """
 	flash_mat = ShaderMaterial.new()
@@ -78,7 +85,8 @@ void fragment() {
 	parent.add_child(flash_mesh)
 
 	flash_light = OmniLight3D.new()
-	flash_light.omni_range = 7.0
+	flash_light.omni_range = flash_light_range
+	flash_light.light_specular = flash_light_specular
 	flash_light.light_color = flash_color
 	flash_light.shadow_enabled = false
 	flash_light.light_energy = 0.0
@@ -94,6 +102,8 @@ func on_fire() -> void:
 	var s := randf_range(0.8, 1.3)
 	flash_quad.size = Vector2(flash_size, flash_size) * s
 	flash_mat.set_shader_parameter("rot", randf() * TAU)
+	flash_mat.set_shader_parameter("intensity", 1.0)
+	flash_light.light_energy = flash_light_energy
 	flash_mesh.visible = true
 	flash_light.visible = true
 

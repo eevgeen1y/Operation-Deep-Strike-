@@ -1,0 +1,47 @@
+[gd_resource type="AudioBusLayout" format=3 uid="uid://b4msxbse40jab"]
+
+[sub_resource type="AudioEffectEQ10" id="AudioEffectEQ10_j3pel"]
+resource_name = "EQ10"
+band_db/31_hz = -3.0
+band_db/62_hz = 4.0
+band_db/125_hz = 5.0
+band_db/250_hz = 2.0
+band_db/500_hz = -2.0
+band_db/1000_hz = -2.0
+band_db/4000_hz = 1.0
+band_db/8000_hz = -2.0
+band_db/16000_hz = -5.0
+
+[sub_resource type="AudioEffectCompressor" id="AudioEffectCompressor_j3pel"]
+resource_name = "Compressor"
+threshold = -18.0
+ratio = 3.0
+gain = 2.0
+attack_us = 1500.0
+release_ms = 150.0
+mix = 0.65
+
+[sub_resource type="AudioEffectReverb" id="AudioEffectReverb_j3pel"]
+resource_name = "Reverb"
+dry = 0.0
+wet = 1.0
+
+[sub_resource type="AudioEffectHardLimiter" id="AudioEffectHardLimiter_j3pel"]
+resource_name = "HardLimiter"
+ceiling_db = -1.0
+
+[resource]
+bus/1/name = &"WorldSFX"
+bus/1/solo = false
+bus/1/mute = false
+bus/1/bypass_fx = false
+bus/1/volume_db = 0.0
+bus/1/send = &"Master"
+bus/1/effect/0/effect = SubResource("AudioEffectEQ10_j3pel")
+bus/1/effect/0/enabled = true
+bus/1/effect/1/effect = SubResource("AudioEffectCompressor_j3pel")
+bus/1/effect/1/enabled = true
+bus/1/effect/2/effect = SubResource("AudioEffectReverb_j3pel")
+bus/1/effect/2/enabled = true
+bus/1/effect/3/effect = SubResource("AudioEffectHardLimiter_j3pel")
+bus/1/effect/3/enabled = true
