@@ -1,0 +1,252 @@
+[gd_scene format=3 uid="uid://cmc73wrb2aq7t"]
+
+[ext_resource type="Script" uid="uid://dn5iax4edxcv1" path="res://ui/bodycam_fx.gd" id="1_1cnfh"]
+[ext_resource type="Shader" uid="uid://cpds142v3nt2y" path="res://ui/bodycam.gdshader" id="1_h4j2v"]
+[ext_resource type="Texture2D" uid="uid://cbn1dl8astx6m" path="res://ui/damage/chip_small.png" id="2_qr2hu"]
+[ext_resource type="Script" uid="uid://bcu0lml547op2" path="res://ui/hud.gd" id="2_sr0nf"]
+[ext_resource type="Texture2D" uid="uid://dvb4ykmo0d0u" path="res://ui/damage/chip_big.png" id="3_4v102"]
+[ext_resource type="Texture2D" uid="uid://dbrmutp3stgcv" path="res://ui/damage/blood_1.png.png" id="4_4125j"]
+[ext_resource type="Texture2D" uid="uid://coyjynkqkefg6" path="res://ui/damage/blood_2.png.png" id="5_1cnfh"]
+[ext_resource type="FontFile" uid="uid://cxgp7hgtaae2h" path="res://ui/icons/axon-body.otf" id="7_4v102"]
+[ext_resource type="Shader" uid="uid://brc0ix34ujxlm" path="res://ui/signal_noise.gdshader" id="8_4125j"]
+[ext_resource type="Script" uid="uid://dk8rae7kgy867" path="res://ui/weapon_ammo_hud.gd" id="9_bheck"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vwlum"]
+shader = ExtResource("1_h4j2v")
+shader_parameter/distortion = 0.14000000665
+shader_parameter/edge_blur = 0.65
+shader_parameter/blur_radius = 1.6
+shader_parameter/aberration = 0.00999999977648
+shader_parameter/contrast = 0.92
+shader_parameter/saturation = 0.75
+shader_parameter/exposure = 1.0
+shader_parameter/auto_exposure_strength = 0.55
+shader_parameter/black_lift = 0.012
+shader_parameter/highlight_softness = 0.22
+shader_parameter/grain = 0.012
+shader_parameter/tint = Vector3(0.95, 1, 0.95)
+shader_parameter/lens_frame_strength = 1.0000000475
+shader_parameter/lens_frame_size = 1.12000004854186
+shader_parameter/lens_frame_softness = 0.12000000500148
+shader_parameter/lens_offset = Vector2(0, 0)
+shader_parameter/lens_drift = 0.018000000855
+shader_parameter/dirt_amount = 0.55
+shader_parameter/dirt_visibility = 0.65
+shader_parameter/dust_scale = 85.0
+shader_parameter/dust_glow = 0.85
+shader_parameter/dust_darkness = 0.25
+shader_parameter/dust_min_light = 0.08
+shader_parameter/debug_dust = false
+shader_parameter/light_scatter = 0.09
+shader_parameter/scatter_radius = 3.5
+shader_parameter/rolling_shutter = 0.0
+shader_parameter/rolling_frequency = 85.0
+shader_parameter/motion_vec = Vector2(0, 0)
+shader_parameter/motion_blur = 0.0
+shader_parameter/stage = 0
+shader_parameter/damage_noise = 0.045
+shader_parameter/damage_glitch = 0.012
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_j3pel"]
+shader = ExtResource("8_4125j")
+shader_parameter/strength = 1.0
+shader_parameter/noise_speed = 25.0
+shader_parameter/grain_size = 1.5
+shader_parameter/scanline_strength = 0.3
+shader_parameter/interference_strength = 0.65
+
+[node name="Bodycam" type="Node2D" unique_id=629183475]
+script = ExtResource("1_1cnfh")
+lens_sway_strength = 1.0
+motion_response = 30.0
+metadata/_edit_horizontal_guides_ = [30.0]
+metadata/_edit_vertical_guides_ = [17.0]
+
+[node name="Effect" type="CanvasLayer" parent="." unique_id=322880668]
+layer = 2
+
+[node name="ColorRect" type="ColorRect" parent="Effect" unique_id=1482000609]
+material = SubResource("ShaderMaterial_vwlum")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Lens" type="CanvasLayer" parent="." unique_id=615653907]
+
+[node name="ChipSmall" type="TextureRect" parent="Lens" unique_id=986282061]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_qr2hu")
+expand_mode = 1
+
+[node name="ChipBig" type="TextureRect" parent="Lens" unique_id=1432157576]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_4v102")
+expand_mode = 1
+
+[node name="Blood1" type="TextureRect" parent="Lens" unique_id=859472048]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("4_4125j")
+expand_mode = 1
+
+[node name="Blood2" type="TextureRect" parent="Lens" unique_id=22656234]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("5_1cnfh")
+expand_mode = 1
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=881551185]
+layer = 3
+
+[node name="Root" type="Control" parent="HUD" unique_id=1895546424]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_sr0nf")
+
+[node name="RecLabel" type="Label" parent="HUD/Root" unique_id=355197563]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 32.0
+offset_right = 89.0
+offset_bottom = 72.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = ExtResource("7_4v102")
+theme_override_font_sizes/font_size = 32
+text = "● REC"
+
+[node name="TimeLabel" type="Label" parent="HUD/Root" unique_id=1004216337]
+layout_mode = 0
+offset_left = 864.0
+offset_top = 34.0
+offset_right = 959.0
+offset_bottom = 68.0
+theme_override_fonts/font = ExtResource("7_4v102")
+theme_override_font_sizes/font_size = 24
+text = "00:00:00"
+
+[node name="DateLabel" type="Label" parent="HUD/Root" unique_id=500690704]
+layout_mode = 0
+offset_left = 23.0
+offset_top = 488.0
+offset_right = 146.0
+offset_bottom = 522.0
+theme_override_fonts/font = ExtResource("7_4v102")
+theme_override_font_sizes/font_size = 24
+text = "23.12.2006"
+
+[node name="ObjectiveLabel" type="Label" parent="HUD/Root" unique_id=936271313]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 86.0
+offset_right = 62.0
+offset_bottom = 109.0
+theme_override_fonts/font = ExtResource("7_4v102")
+theme_override_font_sizes/font_size = 16
+text = "-"
+
+[node name="PlantBar" type="ProgressBar" parent="HUD/Root" unique_id=1775403523]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -80.0
+offset_top = -88.0
+offset_right = 80.0
+offset_bottom = -61.0
+grow_horizontal = 2
+grow_vertical = 0
+fill_mode = 2
+
+[node name="EndLabel" type="Label" parent="HUD/Root" unique_id=2013089865]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -29.5
+offset_top = -22.5
+offset_right = 29.5
+offset_bottom = 22.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = ExtResource("7_4v102")
+theme_override_font_sizes/font_size = 32
+text = "end"
+
+[node name="AmmoDisplay" type="VBoxContainer" parent="HUD/Root" unique_id=1540369182]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("9_bheck")
+
+[node name="SignalLoss" type="CanvasLayer" parent="." unique_id=323496305]
+layer = 100
+visible = false
+
+[node name="Black" type="ColorRect" parent="SignalLoss" unique_id=1585281947]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Noise" type="ColorRect" parent="SignalLoss" unique_id=559478644]
+material = SubResource("ShaderMaterial_j3pel")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="DisconnectLabel" type="Label" parent="SignalLoss" unique_id=481264063]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.8980392, 0.105882354, 0.07450981, 1)
+theme_override_colors/font_shadow_color = Color(0.4509804, 0.03529412, 0, 1)
+theme_override_fonts/font = ExtResource("7_4v102")
+theme_override_font_sizes/font_size = 28
+text = "CAM DISCONNECTED"
+horizontal_alignment = 1
+vertical_alignment = 1

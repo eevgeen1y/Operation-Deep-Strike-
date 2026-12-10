@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://dyqwt0o444oy0"]
 
-[ext_resource type="PackedScene" uid="uid://b5fkp2udcjjug" path="res://player/player.tscn" id="1_jka67"]
 [ext_resource type="Shader" uid="uid://cu15os0sy83e0" path="res://assets/ground.gdshader" id="1_s0gvp"]
 [ext_resource type="Material" uid="uid://c84o7xxl7d8oe" path="res://assets/industrial/concrete_mat.tres" id="1_tuemg"]
+[ext_resource type="PackedScene" uid="uid://b5fkp2udcjjug" path="res://player/Player.tscn" id="1_vxd74"]
 [ext_resource type="PackedScene" uid="uid://cmc73wrb2aq7t" path="res://ui/bodycam.tscn" id="2_noarx"]
 [ext_resource type="Texture2D" uid="uid://b60kj2nvfdqme" path="res://assets/industrial/textures/Ground_a.png" id="2_vxd74"]
 [ext_resource type="PackedScene" uid="uid://dcvmdty4rjcg0" path="res://enemy/enemy.tscn" id="3_a0tk4"]
@@ -38,13 +38,23 @@ sky = SubResource("Sky_a202f")
 ambient_light_source = 2
 ambient_light_color = Color(0.10980392, 0.14117648, 0.2, 1)
 ambient_light_energy = 0.5
-tonemap_mode = 2
+tonemap_mode = 4
+tonemap_agx_white = 2.0
+ssao_enabled = true
+ssil_enabled = true
 glow_enabled = true
-glow_intensity = 0.6
-glow_bloom = 0.1
+glow_intensity = 0.2
+glow_strength = 0.7
+glow_hdr_scale = 1.0
 fog_enabled = true
-fog_light_color = Color(0.039215688, 0.05490196, 0.08627451, 1)
-fog_density = 0.005
+fog_light_color = Color(0.14509805, 0.17254902, 0.21176471, 1)
+fog_light_energy = 0.5
+fog_density = 0.008
+fog_sky_affect = 0.2
+adjustment_enabled = true
+adjustment_brightness = 0.95
+adjustment_contrast = 1.12
+adjustment_saturation = 0.75
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_u6w68"]
 
@@ -129,7 +139,6 @@ buffer = PackedFloat32Array(-0.17273535, -0.0028258248, 0.98496425, -1.3462714, 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1354848566]
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 60.17633, -67.46295)
 light_color = Color(0.49803922, 0.60784316, 0.8156863, 1)
-light_energy = 5.824
 light_indirect_energy = 3.851
 light_volumetric_fog_energy = 0.0
 shadow_enabled = true
@@ -138,43 +147,50 @@ shadow_blur = 1.5
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=509491884]
 environment = SubResource("Environment_noarx")
 
-[node name="PLAYER" parent="." unique_id=1907232418 instance=ExtResource("1_jka67")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.413754, 0, -16.248034)
+[node name="Player" parent="." unique_id=2069804480 instance=ExtResource("1_vxd74")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.823086, 0, -15.611889)
+
+[node name="WeaponPivot" parent="Player/Head/RecoilPivot/WeaponSway/WallPivot/ViewmodelOffset/fps_arms/SWAT/Rig" parent_id_path=PackedInt32Array(2069804480, 1417271192, 1150379287) index="0" unique_id=861052646]
+transform = Transform3D(1, 0, 0, 0, 0.99997526, -0.0069812573, 0, 0.006981258, 0.9999752, -0.168, 1.406, 0)
 
 [node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=110016453]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, 0)
 use_collision = true
 
-[node name="Floor_ground" type="CSGBox3D" parent="CSGCombiner3D" unique_id=58377592]
+[node name="Floor_ground" type="CSGBox3D" parent="CSGCombiner3D" unique_id=58377592 groups=["concrete"]]
 use_collision = true
 size = Vector3(300, 0.2, 300)
 material = SubResource("ShaderMaterial_bl4uu")
 
-[node name="Floor_concrete" type="CSGBox3D" parent="." unique_id=999961144]
+[node name="Floor_concrete" type="CSGBox3D" parent="." unique_id=999961144 groups=["concrete"]]
 transform = Transform3D(0.9998977, 0, -0.014301464, 0, 1, 0, 0.014301464, 0, 0.9998977, -42.05268, 0, 75.24901)
 use_collision = true
 size = Vector3(59.847, 0.25, 53.134)
 material = ExtResource("1_tuemg")
 
-[node name="Floor_concrete2" type="CSGBox3D" parent="." unique_id=1145400847]
+[node name="Floor_concrete2" type="CSGBox3D" parent="." unique_id=1145400847 groups=["concrete"]]
 transform = Transform3D(0.9998977, 0, -0.014301464, 0, 1, 0, 0.014301464, 0, 0.9998977, -9.799866, 0, 121.73481)
 use_collision = true
 size = Vector3(94.61323, 0.25, 38.91824)
 material = ExtResource("1_tuemg")
 
-[node name="Floor_concrete3" type="CSGBox3D" parent="." unique_id=755050448]
+[node name="Floor_concrete3" type="CSGBox3D" parent="." unique_id=755050448 groups=["concrete"]]
 transform = Transform3D(0.99996203, 0, 0.0087168515, 0, 1, 0, -0.0087168515, 0, 0.99996203, 9.644681, 0, -10.33302)
 use_collision = true
 size = Vector3(41.36863, 0.25, 21.29322)
 material = ExtResource("1_tuemg")
 
-[node name="Floor_concrete4" type="CSGBox3D" parent="." unique_id=484561290]
+[node name="Floor_concrete4" type="CSGBox3D" parent="." unique_id=484561290 groups=["concrete"]]
 transform = Transform3D(0.9999809, 0, -0.006172411, 0, 1, 0, 0.006172411, 0, 0.9999809, 64.929794, 0, -13.975796)
 use_collision = true
 size = Vector3(10.66456, 0.25, 16.785585)
 material = ExtResource("1_tuemg")
 
-[node name="Bodycam" parent="." unique_id=629183475 instance=ExtResource("2_noarx")]
+[node name="Bodycam" parent="." unique_id=629183475 node_paths=PackedStringArray("effect_rect", "player", "camera") instance=ExtResource("2_noarx")]
+visible = false
+effect_rect = NodePath("Effect/ColorRect")
+player = NodePath("../Player")
+camera = NodePath("../Player/Head/RecoilPivot/Camera3D")
 
 [node name="Enemy" parent="." unique_id=1298414473 node_paths=PackedStringArray("patrol_points") instance=ExtResource("3_a0tk4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3771548, 0.14440429, -12.411315)
@@ -186,7 +202,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.710146, 0, -12.922154)
 [node name="Marker3D3" type="Marker3D" parent="." unique_id=303336008]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.61652, 0.21689558, -11.602767)
 
-[node name="Wagon" parent="." unique_id=1883610468 instance=ExtResource("4_r3fl7")]
+[node name="Wagon" parent="." unique_id=1883610468 groups=["metal"] instance=ExtResource("4_r3fl7")]
 transform = Transform3D(0.9927751, 0, -0.1199902, 0, 1, 0, 0.1199902, 0, 0.9927751, -12.108831, 1.304135, 113.08804)
 
 [node name="Mission" type="Node" parent="." unique_id=1165281563 node_paths=PackedStringArray("wagon", "extraction")]
@@ -206,34 +222,39 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.051826477, 0, 0)
 size = Vector3(4, 3, 4)
 material = SubResource("StandardMaterial3D_ylxe8")
 
-[node name="sklad" type="Node" parent="." unique_id=1854165865]
+[node name="sklad" type="Node" parent="." unique_id=1854165865 groups=["concrete"]]
 
 [node name="CSGBox3D2" type="CSGBox3D" parent="sklad" unique_id=112361800]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 3.6151733, -6.927425)
+material_override = ExtResource("1_tuemg")
 use_collision = true
 size = Vector3(1, 8.230347, 1)
 material = SubResource("StandardMaterial3D_c6qp5")
 
 [node name="CSGBox3D3" type="CSGBox3D" parent="sklad" unique_id=401067379]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 3.6151733, -13.927425)
+material_override = ExtResource("1_tuemg")
 use_collision = true
 size = Vector3(1, 8.230347, 1)
 material = SubResource("StandardMaterial3D_vwlum")
 
 [node name="CSGBox3D4" type="CSGBox3D" parent="sklad" unique_id=1452418409]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1, 3.6151733, -20.927425)
+material_override = ExtResource("1_tuemg")
 use_collision = true
 size = Vector3(1, 8.230347, 1)
 material = SubResource("StandardMaterial3D_vmpgv")
 
 [node name="CSGMesh3D" type="CSGMesh3D" parent="sklad/CSGBox3D4" unique_id=1370590701]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.57670975, 1.7031188, -0.3732019)
+material_override = ExtResource("1_tuemg")
 operation = 2
 use_collision = true
 mesh = SubResource("CapsuleMesh_vwlum")
 
 [node name="CSGCylinder3D" type="CSGCylinder3D" parent="sklad/CSGBox3D4" unique_id=1700567741]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.28597897, 1.6803222, -0.22121906)
+material_override = ExtResource("1_tuemg")
 use_collision = true
 radius = 0.029785156
 height = 2.0292969
@@ -241,6 +262,7 @@ material = SubResource("StandardMaterial3D_iygbj")
 
 [node name="CSGCylinder3D2" type="CSGCylinder3D" parent="sklad/CSGBox3D4" unique_id=282957264]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15540045, 1.6803222, -0.3476429)
+material_override = ExtResource("1_tuemg")
 use_collision = true
 radius = 0.029785156
 height = 2.0292969
@@ -248,6 +270,7 @@ material = SubResource("StandardMaterial3D_iygbj")
 
 [node name="CSGCylinder3D3" type="CSGCylinder3D" parent="sklad/CSGBox3D4" unique_id=759237710]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.31638223, 0.9538207, -0.3476429)
+material_override = ExtResource("1_tuemg")
 use_collision = true
 radius = 0.029785156
 height = 0.57629395
@@ -255,6 +278,7 @@ material = SubResource("StandardMaterial3D_iygbj")
 
 [node name="CSGCylinder3D4" type="CSGCylinder3D" parent="sklad/CSGBox3D4" unique_id=1547200550]
 transform = Transform3D(0.9865081, 0.14229536, 0.08095578, -0.16371258, 0.857451, 0.4878277, 0, -0.49449944, 0.86917794, 0.3306025, 1.3187356, -0.394866)
+material_override = ExtResource("1_tuemg")
 use_collision = true
 radius = 0.029785156
 height = 0.21340942
@@ -262,6 +286,7 @@ material = SubResource("StandardMaterial3D_iygbj")
 
 [node name="CSGCylinder3D5" type="CSGCylinder3D" parent="sklad/CSGBox3D4" unique_id=280716881]
 transform = Transform3D(-1, -7.642742e-15, 8.742278e-08, 0, -1, -8.742278e-08, 8.742278e-08, -8.742278e-08, 1, 0.33060247, 2.6095, -0.3476429)
+material_override = ExtResource("1_tuemg")
 use_collision = true
 radius = 0.029785156
 height = 0.57629395
@@ -269,6 +294,7 @@ material = SubResource("StandardMaterial3D_iygbj")
 
 [node name="CSGCylinder3D6" type="CSGCylinder3D" parent="sklad/CSGBox3D4" unique_id=351624766]
 transform = Transform3D(-0.9865082, -0.14229545, -0.08095573, 0.16371259, -0.857451, -0.48782772, 9.814751e-08, -0.49449944, 0.8691779, 0.3163822, 2.244585, -0.394866)
+material_override = ExtResource("1_tuemg")
 use_collision = true
 radius = 0.029785156
 height = 0.21340942
@@ -276,199 +302,231 @@ material = SubResource("StandardMaterial3D_iygbj")
 
 [node name="CSGBox3D8" type="CSGBox3D" parent="sklad" unique_id=792000019]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 3.6151733, -6.927425)
+material_override = ExtResource("1_tuemg")
 use_collision = true
 size = Vector3(1, 8.230347, 1)
 material = SubResource("StandardMaterial3D_xt5gy")
 
 [node name="CSGBox3D9" type="CSGBox3D" parent="sklad" unique_id=1188705536]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 3.6151733, -13.927425)
+material_override = ExtResource("1_tuemg")
 use_collision = true
 size = Vector3(1, 8.230347, 1)
 material = SubResource("StandardMaterial3D_xt5gy")
 
 [node name="CSGBox3D12" type="CSGBox3D" parent="sklad" unique_id=328678182]
 transform = Transform3D(1, 0, 0, 0, 2.04, 0, 0, 0, 1, -11, 2.9342322, -10.183233)
+material_override = ExtResource("1_tuemg")
 use_collision = true
 size = Vector3(0.31298828, 4.65802, 6.7419434)
 material = SubResource("StandardMaterial3D_xt5gy")
 
 [node name="CSGPolygon3D" type="CSGPolygon3D" parent="sklad/CSGBox3D12" unique_id=489253831]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.4050951, -1.4068903, -0.20282102)
+material_override = ExtResource("1_tuemg")
 operation = 2
 use_collision = true
-polygon = PackedVector2Array(-0.79998493, 0.57776946, -0.87315655, 0.4574579, -0.7310581, -0.025240757, 1.0847712, -0.06635899, 0.82466793, 0.111187726, 0.9972544, 0.37817574, 0.82760715, 0.5694862)
+polygon = PackedVector2Array(-0.8255453, 0.734788, -0.87315655, 0.4574579, -0.7310581, -0.025240757, 1.0847712, -0.06635899, 1.1622229, 0.37353227, 1.0540733, 0.62444884, 0.2938347, 0.83970827)
 depth = 0.77
 
 [node name="CSGBox3D13" type="CSGBox3D" parent="sklad" unique_id=780053928]
 transform = Transform3D(1, 0, 0, 0, 2.04, 0, 0, 0, 1, -11, 3.0284564, -17.397753)
+material_override = ExtResource("1_tuemg")
 use_collision = true
 size = Vector3(0.31298828, 4.7503967, 6.7419434)
 material = SubResource("StandardMaterial3D_xt5gy")
 
 [node name="CSGBox3D10" type="CSGBox3D" parent="sklad" unique_id=1601862425]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 3.615, -20.927237)
+material_override = ExtResource("1_tuemg")
 use_collision = true
 size = Vector3(1, 8.230347, 1)
 material = SubResource("StandardMaterial3D_xt5gy")
 
 [node name="CSGBox3D11" type="CSGBox3D" parent="sklad" unique_id=1427939068]
 transform = Transform3D(1, 0, 0, 0, 0.9995465, -0.030111974, 0, 0.030111974, 0.9995465, 5.7335052, 7.764434, -13.931332)
+material_override = ExtResource("1_tuemg")
 use_collision = true
 size = Vector3(40, 0.467, 15.846)
 material = SubResource("StandardMaterial3D_xt5gy")
 
 [node name="CSGBox3D14" type="CSGBox3D" parent="sklad" unique_id=711275569]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 3.6151733, -6.927425)
+material_override = ExtResource("1_tuemg")
 use_collision = true
 size = Vector3(1, 8.230347, 1)
 material = SubResource("StandardMaterial3D_xt5gy")
 
 [node name="CSGBox3D15" type="CSGBox3D" parent="sklad" unique_id=970493877]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 3.6151733, -13.927425)
+material_override = ExtResource("1_tuemg")
 use_collision = true
 size = Vector3(1, 8.230347, 1)
 material = SubResource("StandardMaterial3D_xt5gy")
 
 [node name="CSGBox3D16" type="CSGBox3D" parent="sklad" unique_id=1495841528]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 3.6151733, -20.927425)
+material_override = ExtResource("1_tuemg")
 use_collision = true
 size = Vector3(1, 8.230347, 1)
 material = SubResource("StandardMaterial3D_xt5gy")
 
 [node name="CSGBox3D17" type="CSGBox3D" parent="sklad" unique_id=1400170991]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 3.6151733, -6.927425)
+material_override = ExtResource("1_tuemg")
 use_collision = true
 size = Vector3(1, 8.230347, 1)
 material = SubResource("StandardMaterial3D_xt5gy")
 
 [node name="CSGBox3D18" type="CSGBox3D" parent="sklad" unique_id=1217290278]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 3.6151733, -13.927425)
+material_override = ExtResource("1_tuemg")
 use_collision = true
 size = Vector3(1, 8.230347, 1)
 material = SubResource("StandardMaterial3D_xt5gy")
 
 [node name="CSGBox3D19" type="CSGBox3D" parent="sklad" unique_id=948297770]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 3.6151733, -20.927425)
+material_override = ExtResource("1_tuemg")
 use_collision = true
 size = Vector3(1, 8.230347, 1)
 material = SubResource("StandardMaterial3D_xt5gy")
 
 [node name="CSGBox3D20" type="CSGBox3D" parent="sklad" unique_id=684304857]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 3.6151733, -6.927425)
+material_override = ExtResource("1_tuemg")
 use_collision = true
 size = Vector3(1, 8.230347, 1)
 material = SubResource("StandardMaterial3D_xt5gy")
 
 [node name="CSGBox3D21" type="CSGBox3D" parent="sklad" unique_id=1497324167]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 3.6151733, -13.927425)
+material_override = ExtResource("1_tuemg")
 use_collision = true
 size = Vector3(1, 8.230347, 1)
 material = SubResource("StandardMaterial3D_xt5gy")
 
 [node name="CSGBox3D22" type="CSGBox3D" parent="sklad" unique_id=870260400]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 3.6151733, -20.927425)
+material_override = ExtResource("1_tuemg")
 use_collision = true
 size = Vector3(1, 8.230347, 1)
 material = SubResource("StandardMaterial3D_xt5gy")
 
 [node name="CSGBox3D23" type="CSGBox3D" parent="sklad" unique_id=1591928911]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 3.6151733, -6.927425)
+material_override = ExtResource("1_tuemg")
 use_collision = true
 size = Vector3(1, 8.230347, 1)
 material = SubResource("StandardMaterial3D_xt5gy")
 
 [node name="CSGBox3D24" type="CSGBox3D" parent="sklad" unique_id=1590160758]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 3.6151733, -13.927425)
+material_override = ExtResource("1_tuemg")
 use_collision = true
 size = Vector3(1, 8.230347, 1)
 material = SubResource("StandardMaterial3D_xt5gy")
 
 [node name="CSGBox3D25" type="CSGBox3D" parent="sklad" unique_id=296888751]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 3.6151733, -20.927425)
+material_override = ExtResource("1_tuemg")
 use_collision = true
 size = Vector3(1, 8.230347, 1)
 material = SubResource("StandardMaterial3D_xt5gy")
 
 [node name="CSGBox3D26" type="CSGBox3D" parent="sklad" unique_id=1756969731]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 3.6151733, -6.927425)
+material_override = ExtResource("1_tuemg")
 use_collision = true
 size = Vector3(1, 8.230347, 1)
 material = SubResource("StandardMaterial3D_xt5gy")
 
 [node name="CSGBox3D27" type="CSGBox3D" parent="sklad" unique_id=1293686988]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 3.6151733, -13.927425)
+material_override = ExtResource("1_tuemg")
 use_collision = true
 size = Vector3(1, 8.230347, 1)
 material = SubResource("StandardMaterial3D_xt5gy")
 
 [node name="CSGBox3D28" type="CSGBox3D" parent="sklad" unique_id=1165976209]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 3.6151733, -20.927425)
+material_override = ExtResource("1_tuemg")
 use_collision = true
 size = Vector3(1, 8.230347, 1)
 material = SubResource("StandardMaterial3D_xt5gy")
 
 [node name="CSGBox3D29" type="CSGBox3D" parent="sklad" unique_id=378588725]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 3.6151733, -6.927425)
+material_override = ExtResource("1_tuemg")
 use_collision = true
 size = Vector3(1, 8.230347, 1)
 material = SubResource("StandardMaterial3D_xt5gy")
 
 [node name="CSGBox3D30" type="CSGBox3D" parent="sklad" unique_id=2034807435]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 3.6151733, -13.927425)
+material_override = ExtResource("1_tuemg")
 use_collision = true
 size = Vector3(1, 8.230347, 1)
 material = SubResource("StandardMaterial3D_xt5gy")
 
 [node name="CSGBox3D31" type="CSGBox3D" parent="sklad" unique_id=1156675534]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 3.6151733, -20.927425)
+material_override = ExtResource("1_tuemg")
 use_collision = true
 size = Vector3(1, 8.230347, 1)
 material = SubResource("StandardMaterial3D_xt5gy")
 
 [node name="CSGBox3D32" type="CSGBox3D" parent="sklad" unique_id=948493743]
 transform = Transform3D(1, 0, 0, 0, 2.04, 0, 0, 0, 1, 24, 2.9776235, -14.0549755)
+material_override = ExtResource("1_tuemg")
 use_collision = true
 size = Vector3(0.31298828, 4.701008, 13.428467)
 material = SubResource("StandardMaterial3D_xt5gy")
 
 [node name="CSGBox3D" type="CSGBox3D" parent="sklad/CSGBox3D32" unique_id=1024259356]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, -0.47162962, 4.126403)
+material_override = ExtResource("1_tuemg")
 operation = 2
 size = Vector3(3, 2, 1)
 
 [node name="CSGBox3D33" type="CSGBox3D" parent="sklad" unique_id=691769918]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 2.04, 0, -1, 0, -4.371139e-08, 6.370554, 2.1292796, -21.02589)
+material_override = ExtResource("1_tuemg")
 use_collision = true
 size = Vector3(0.31298828, 3.8688507, 34.829956)
 material = SubResource("StandardMaterial3D_xt5gy")
 
 [node name="CSGBox3D34" type="CSGBox3D" parent="sklad" unique_id=60198350]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 2.04, 0, -1, 0, -4.371139e-08, 6.370554, 2.1292796, -6.970794)
+material_override = ExtResource("1_tuemg")
 use_collision = true
 size = Vector3(0.31298828, 3.8688507, 34.829956)
 material = SubResource("StandardMaterial3D_xt5gy")
 
 [node name="CSGBox3D5" type="CSGBox3D" parent="sklad" unique_id=328303484]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 3.6151733, -6.927425)
+material_override = ExtResource("1_tuemg")
 use_collision = true
 size = Vector3(1, 8.230347, 1)
 material = SubResource("StandardMaterial3D_xt5gy")
 
 [node name="CSGBox3D6" type="CSGBox3D" parent="sklad" unique_id=244350240]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 3.6151733, -13.927425)
+material_override = ExtResource("1_tuemg")
 use_collision = true
 size = Vector3(1, 8.230347, 1)
 material = SubResource("StandardMaterial3D_xt5gy")
 
 [node name="CSGBox3D7" type="CSGBox3D" parent="sklad" unique_id=146109610]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 3.6151733, -20.927425)
+material_override = ExtResource("1_tuemg")
 use_collision = true
 size = Vector3(1, 8.230347, 1)
 material = SubResource("StandardMaterial3D_xt5gy")
 
-[node name="zabor" type="Node" parent="." unique_id=1363094993]
+[node name="zabor" type="Node" parent="." unique_id=1363094993 groups=["concrete"]]
 
-[node name="map_building1" type="Node" parent="." unique_id=638867509]
+[node name="map_building1" type="Node" parent="." unique_id=638867509 groups=["concrete"]]
 
 [node name="CSGBox3D43" type="CSGBox3D" parent="map_building1" unique_id=1891659455]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 2.04, 0, -1, 0, -4.371139e-08, 54.93683, 15.77319, 60.48931)
@@ -578,7 +636,7 @@ use_collision = true
 size = Vector3(21.841599, 0.467, 21.86506)
 material = SubResource("StandardMaterial3D_xt5gy")
 
-[node name="map_building2" type="Node" parent="." unique_id=573441732]
+[node name="map_building2" type="Node" parent="." unique_id=573441732 groups=["concrete"]]
 
 [node name="CSGBox3D67" type="CSGBox3D" parent="map_building2" unique_id=343846068]
 transform = Transform3D(0.11085427, 0, 0.99383664, 0, 2.04, 0, -0.99383664, 0, 0.11085427, -10.114953, 3.221433, 127.57597)
@@ -688,7 +746,7 @@ use_collision = true
 size = Vector3(1.5761719, 19.487427, 2.0273438)
 material = SubResource("StandardMaterial3D_xt5gy")
 
-[node name="map_building3" type="Node" parent="." unique_id=1976123455]
+[node name="map_building3" type="Node" parent="." unique_id=1976123455 groups=["concrete"]]
 
 [node name="CSGBox3D55" type="CSGBox3D" parent="map_building3" unique_id=1860550691]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 2.04, 0, -1, 0, -4.371139e-08, -36.74196, -4.3051248, 78.18452)
@@ -792,7 +850,7 @@ use_collision = true
 size = Vector3(1.5761719, 29.161652, 2.0273438)
 material = SubResource("StandardMaterial3D_xt5gy")
 
-[node name="Trains" type="Node" parent="." unique_id=451764660]
+[node name="Trains" type="Node" parent="." unique_id=451764660 groups=["metal"]]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Trains" unique_id=1726079758]
 transform = Transform3D(0.9954173, 0, -0.09562639, 0, 1, 0, 0.09562639, 0, 0.9954173, -0.6745081, 2.9646192, 106.46543)
@@ -818,7 +876,7 @@ mesh = SubResource("BoxMesh_jka67")
 transform = Transform3D(0.9752091, 0, -0.22128537, 0, 1, 0, 0.22128537, 0, 0.9752091, 23.919325, 1.5, 83.60274)
 mesh = SubResource("BoxMesh_jka67")
 
-[node name="kpp" type="Node" parent="." unique_id=242454672]
+[node name="kpp" type="Node" parent="." unique_id=242454672 groups=["concrete"]]
 
 [node name="CSGBox3D74" type="CSGBox3D" parent="kpp" unique_id=1637383252]
 transform = Transform3D(1, 0, 0, 0, 0.9995465, -0.030111974, 0, 0.030111974, 0.9995465, 67.58127, 4.4104986, -15.264095)
@@ -904,7 +962,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.27926636, -0.05859375, -0.
 operation = 2
 size = Vector3(0.4798584, 0.5859375, 0.6760254)
 
-[node name="bg_objects" type="Node" parent="." unique_id=146159910]
+[node name="bg_objects" type="Node" parent="." unique_id=146159910 groups=["concrete"]]
 
 [node name="CSGBox3D133" type="CSGBox3D" parent="bg_objects" unique_id=1313830923]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 2.04, 0, 1, 0, -4.371139e-08, 75.19765, 5.8153877, 432.1284)
@@ -1628,7 +1686,7 @@ transform = Transform3D(-0.018834896, 0, -0.9998226, 0, 1, 0, 0.9998226, 0, -0.0
 [node name="FencePanel29" parent="bg_objects/Fence4" unique_id=416134442 instance=ExtResource("7_wc5p8")]
 transform = Transform3D(-0.018834896, 0, -0.9998226, 0, 1, 0, 0.9998226, 0, -0.018834896, 72.009636, 0.11257699, -21.293266)
 
-[node name="contauners" type="Node" parent="." unique_id=1843026972]
+[node name="contauners" type="Node" parent="." unique_id=1843026972 groups=["metal"]]
 
 [node name="Container" parent="contauners" unique_id=1109618543 instance=ExtResource("8_jsk3o")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -25.308706, 0.042105556, -19.095388)
@@ -1672,7 +1730,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 68.7
 [node name="Container14" parent="contauners" unique_id=337945492 instance=ExtResource("9_4arys")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 68.28734, 0.061580658, 4.2528586)
 
-[node name="EL_TOWERS" type="Node" parent="." unique_id=560781547]
+[node name="EL_TOWERS" type="Node" parent="." unique_id=560781547 groups=["metal"]]
 
 [node name="Electric Towers" parent="EL_TOWERS" unique_id=2072620806 instance=ExtResource("11_tereu")]
 transform = Transform3D(4.2548213, 0, 0.038941145, 0, 4.2549996, 0, -0.038941145, 0, 4.2548213, 83.61939, 0, -32.705017)
@@ -1686,7 +1744,7 @@ transform = Transform3D(4.1966, 0, 0.70254374, 0, 4.2549996, 0, -0.70254374, 0, 
 [node name="Electric Towers2" parent="EL_TOWERS" unique_id=2140004884 instance=ExtResource("11_tereu")]
 transform = Transform3D(4.0268683, 0, -1.3745393, 0, 4.255, 0, 1.3745393, 0, 4.0268683, 106.71844, 0, -86.94921)
 
-[node name="bariyer" type="Node" parent="." unique_id=1436511791]
+[node name="bariyer" type="Node" parent="." unique_id=1436511791 groups=["concrete"]]
 
 [node name="barrier" parent="bariyer" unique_id=254241248 instance=ExtResource("12_cdqbm")]
 transform = Transform3D(0.9879989, 0, -0.15446079, 0, 1, 0, 0.15446079, 0, 0.9879989, 29.1684, 0.10791004, -23.09313)
@@ -1721,7 +1779,7 @@ transform = Transform3D(0.9993423, 0, 0.03626564, 0, 1, 0, -0.03626564, 0, 0.999
 [node name="barrier9" parent="bariyer" unique_id=1321648217 instance=ExtResource("12_cdqbm")]
 transform = Transform3D(0.8633151, 0, 0.5046652, 0, 1, 0, -0.5046652, 0, 0.8633151, 14.26609, 0.09769285, 26.40276)
 
-[node name="RailPath" type="Path3D" parent="." unique_id=929045825]
+[node name="RailPath" type="Path3D" parent="." unique_id=929045825 groups=["metal"]]
 transform = Transform3D(-0.27956828, 0, -0.9601258, 0, 1, 0, 0.9601258, 0, -0.27956828, -7.3559666, 0, 182.61888)
 curve = SubResource("Curve3D_cdqbm")
 
@@ -1777,7 +1835,7 @@ multimesh = SubResource("MultiMesh_vxd74")
 script = ExtResource("13_imku0")
 path = NodePath("..")
 
-[node name="RailPath2" type="Path3D" parent="." unique_id=1170324377]
+[node name="RailPath2" type="Path3D" parent="." unique_id=1170324377 groups=["metal"]]
 transform = Transform3D(-0.27956828, 0, -0.9601258, 0, 1, 0, 0.9601258, 0, -0.27956828, -12.396, 0, 182.619)
 curve = SubResource("Curve3D_cdqbm")
 
@@ -1833,7 +1891,7 @@ multimesh = SubResource("MultiMesh_5t8nk")
 script = ExtResource("13_imku0")
 path = NodePath("..")
 
-[node name="RailPath3" type="Path3D" parent="." unique_id=543758380]
+[node name="RailPath3" type="Path3D" parent="." unique_id=543758380 groups=["metal"]]
 transform = Transform3D(-0.27956828, 0, -0.9601258, 0, 1, 0, 0.9601258, 0, -0.27956828, -17.366, 0, 182.619)
 curve = SubResource("Curve3D_cdqbm")
 
@@ -1889,7 +1947,7 @@ multimesh = SubResource("MultiMesh_nu31w")
 script = ExtResource("13_imku0")
 path = NodePath("..")
 
-[node name="curb" type="Node" parent="." unique_id=1871894516]
+[node name="curb" type="Node" parent="." unique_id=1871894516 groups=["concrete"]]
 
 [node name="Node3D" parent="curb" unique_id=2066870412 instance=ExtResource("18_i0g27")]
 transform = Transform3D(-0.019024124, 0, 0.99981904, 0, 1, 0, -0.99981904, 0, -0.019024124, -11.203057, 0.0052425265, -5.275568)
@@ -2043,3 +2101,25 @@ transform = Transform3D(0.023047185, 0, -0.9997344, 0, 1, 0, 0.9997344, 0, 0.023
 
 [node name="Node3D6" parent="curb" unique_id=371079901 instance=ExtResource("18_i0g27")]
 transform = Transform3D(0.999696, -0.0108778, -0.02212557, 0.010884922, 0.99994075, 0.00020140456, 0.022122078, -0.00044217767, 0.9997555, -9.931182, 0.015759706, 0.33522767)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1382336862]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.709501, 4.4548306, -10.4857855)
+light_color = Color(0.9999998, 0.743209, 0.3623944, 1)
+light_energy = 2.0
+omni_range = 8.918
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="." unique_id=427423381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.075551, 7.504823, -16.367168)
+light_color = Color(0.88235295, 1, 1, 1)
+light_energy = 4.0
+shadow_enabled = true
+omni_range = 15.0
+
+[editable path="Player"]
+[editable path="Player/Head/RecoilPivot/WeaponSway/WallPivot/ViewmodelOffset/fps_arms"]
+[editable path="Player/Head/RecoilPivot/WeaponSway/WallPivot/ViewmodelOffset/fps_arms/SWAT/Rig/WeaponPivot/WeaponOffset/WeaponRoot/Rifle"]
+[editable path="Player/Head/RecoilPivot/WeaponSway/WallPivot/ViewmodelOffset/fps_arms/SWAT/Rig/WeaponPivot/WeaponOffset/WeaponRoot/Rifle/ak47"]
+[editable path="Player/BodyModel/character"]
+[editable path="Player/BodyModel/character/SWAT/GeneralSkeleton/RightHandAttachment/Rifle"]
+[editable path="Player/BodyModel/character/SWAT/GeneralSkeleton/RightHandAttachment/Rifle/ak47"]
+[editable path="Bodycam"]

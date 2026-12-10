@@ -12,7 +12,7 @@ var search_timer := 0.0
 var search_center := Vector3.ZERO
 var search_target := Vector3.ZERO
 var point_timer := 0.0
-var being_carried := false
+var being_carried: bool = false
 
 @export var patrol_points: Array[Marker3D] = []
 @export var walk_speed := 2.0
@@ -63,8 +63,13 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if player == null:
-		return
+	if not is_instance_valid(player):
+		player = get_tree().get_first_node_in_group(
+			"player"
+		) as CharacterBody3D
+
+		if player == null:
+			return
 
 	_update_senses(delta)
 
@@ -210,12 +215,24 @@ func _alert(delta: float) -> void:
 func _set_state(new_state: State) -> void:
 	if state == new_state:
 		return
+
+	if not is_instance_valid(player):
+		player = get_tree().get_first_node_in_group(
+			"player"
+		) as CharacterBody3D
+
 	state = new_state
+
 	if state == State.ALERT:
-		last_known_pos = player.global_position
+
+		if is_instance_valid(player):
+			last_known_pos = player.global_position
+
 		lost_timer = 0.0
-		get_tree().call_group("mission", "on_alert")
 		fire_cd = 0.8
+
+		get_tree().call_group("mission", "on_alert")
+
 	print("Враг: ", State.keys()[state])
 
 
@@ -252,8 +269,10 @@ func _face(target: Vector3, delta: float) -> void:
 
 func interact(by: Node3D) -> void:
 	if dead:
-		by.grab_body(self)
+		if by.has_method("grab_body"):
+			by.grab_body(self)
 		return
+		
 	if state == State.ALERT:
 		print("Нельзя: враг в тревоге")
 		return
@@ -279,6 +298,7 @@ func _die() -> void:
 	add_to_group("corpses")
 	collision_layer = 4   # слой 3: игрок сквозь труп проходит, луч E его видит
 	collision_mask = 0
+	velocity = Vector3.ZERO
 	print("Враг убит")
 	remove_from_group("enemies")
 
@@ -327,7 +347,7 @@ func _shoot(delta: float) -> void:
 	fire_cd = fire_rate
 	var dist := global_position.distance_to(player.global_position)
 	var chance := clampf(0.8 - dist * 0.04, 0.15, 0.8)
-	if player.crouching:
+	if player.crouch_active:
 		chance *= 0.7
 	if randf() < chance:
 		player.take_damage(damage)

@@ -3,6 +3,11 @@
 [ext_resource type="Script" uid="uid://ce5qnbewn33tf" path="res://weapons/weapon_fx.gd" id="1_0p17f"]
 [ext_resource type="PackedScene" uid="uid://d3eq4dxuiiobe" path="res://weapons/ak47.glb" id="1_80f5w"]
 [ext_resource type="Texture2D" uid="uid://bmoynbs4w0nvv" path="res://assets/weapons/ak47/textures/ak47.png" id="3_r1bic"]
+[ext_resource type="Shader" uid="uid://cf1scbkgchvny" path="res://weapons/flashlight_volume.gdshader" id="4_5lqfb"]
+[ext_resource type="Texture2D" uid="uid://3lvxymxx561i" path="res://assets/weapons/ak47/flashlight_cookie.png" id="4_6ln0v"]
+[ext_resource type="Script" uid="uid://bg5ujkgao6w5k" path="res://weapons/flashlight_bounce.gd" id="4_d0db0"]
+[ext_resource type="Script" uid="uid://cuy45exn5iova" path="res://weapons/muzzle_effects.gd" id="7_0di3f"]
+[ext_resource type="Script" uid="uid://c8k2x3a4qxuhk" path="res://weapons/shot_details.gd" id="8_ntrth"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5lqfb"]
 albedo_texture = ExtResource("3_r1bic")
@@ -11,7 +16,23 @@ albedo_texture = ExtResource("3_r1bic")
 albedo_texture = ExtResource("3_r1bic")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d0db0"]
+diffuse_mode = 2
 albedo_texture = ExtResource("3_r1bic")
+metallic = 0.2
+metallic_specular = 0.65
+roughness = 0.55
+rim_enabled = true
+rim = 0.2
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_iygbj"]
+render_priority = 0
+shader = ExtResource("4_5lqfb")
+shader_parameter/light_color = Color(1, 0.97, 0.9, 1)
+shader_parameter/intensity = 0.010000000475
+shader_parameter/beam_width = 0.20000000624012
+
+[sub_resource type="BoxMesh" id="BoxMesh_vwlum"]
+size = Vector3(9, 9, 30)
 
 [node name="Rifle" type="Node3D" unique_id=849281275]
 script = ExtResource("1_0p17f")
@@ -20,34 +41,76 @@ bolt_travel = 0.15
 [node name="ak47" parent="." unique_id=705625444 instance=ExtResource("1_80f5w")]
 transform = Transform3D(-0.14500001, 0, -1.2676304e-08, 0, 0.14500001, 0, 1.2676304e-08, 0, -0.14500001, -0.010504633, -0.25285706, -0.06103444)
 
-[node name="Bolt" parent="ak47" index="0" unique_id=17414532]
+[node name="Bolt" parent="ak47" index="0" unique_id=1684855519]
 transform = Transform3D(0.145, 2.6645353e-15, 0, 0, -6.3381513e-09, -0.145, -2.6645353e-15, 0.145, -6.3381513e-09, -1.1736281e-07, 0.21036506, 1.342474)
 material_override = SubResource("StandardMaterial3D_5lqfb")
 
-[node name="Magazine" parent="ak47" index="1" unique_id=1677346406]
+[node name="Magazine" parent="ak47" index="1" unique_id=1111612283]
 transform = Transform3D(0.145, 0, 0, 0, -6.3381513e-09, -0.145, 0, 0.145, -6.3381513e-09, 0, 0, 0)
 material_override = SubResource("StandardMaterial3D_6ln0v")
 
-[node name="rdmobj00_002" parent="ak47" index="2" unique_id=1949138879]
+[node name="rdmobj00_002" parent="ak47" index="2" unique_id=1283375866]
 transform = Transform3D(0.145, 0, 0, 0, -6.3381513e-09, -0.145, 0, 0.145, -6.3381513e-09, 0, 0, 0)
 material_override = SubResource("StandardMaterial3D_d0db0")
 
-[node name="GripR" type="Marker3D" parent="." unique_id=144164975]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03, -0.05, 0.04)
+[node name="MuzzleLight" type="OmniLight3D" parent="ak47" unique_id=1853669647]
+transform = Transform3D(6.896551, 0, 0, 0, 6.896551, 0, 0, 0, 6.896551, -0.07749457, 1.8269529, 4.2913537)
+light_color = Color(1, 0.85490197, 0.6901961, 1)
+light_energy = 5.0
+light_indirect_energy = 2.0
+shadow_enabled = true
+shadow_caster_mask = 4294967293
+omni_attenuation = 2.0
 
-[node name="GripL" type="Marker3D" parent="." unique_id=1943068874]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.03, -0.07, -0.3)
+[node name="Flashlight" type="Node3D" parent="ak47" unique_id=1222873060]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -2.8312206e-07, 1.4342589, 3.282477)
+script = ExtResource("4_d0db0")
+reflected_energy = 0.7
+surface_offset = 0.4
 
-[node name="Muzzle" type="Marker3D" parent="." unique_id=2097270186]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.010440201, -0.67366254)
+[node name="Beam" type="SpotLight3D" parent="ak47/Flashlight" unique_id=541403088]
+transform = Transform3D(6.896551, 0, 0, 0, 6.896551, 0, 0, 0, 6.896551, 0, 0, 0)
+light_color = Color(1, 0.99215686, 0.9607843, 1)
+light_energy = 6.0
+light_projector = ExtResource("4_6ln0v")
+shadow_enabled = true
+shadow_caster_mask = 4294967293
+spot_range = 40.0
+spot_attenuation = 0.8
+spot_angle = 20.0
+spot_angle_attenuation = 0.1
 
-[node name="LightMount" type="Marker3D" parent="." unique_id=201649351]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.027043045, -0.51267546)
+[node name="VolumetricBeam" type="MeshInstance3D" parent="ak47/Flashlight" unique_id=1353017219]
+transform = Transform3D(6.896551, 0, 0, 0, 6.896551, 0, 0, 0, 6.896551, 0, 0, -103.448265)
+material_override = SubResource("ShaderMaterial_iygbj")
+mesh = SubResource("BoxMesh_vwlum")
 
-[node name="MagGrip" type="Marker3D" parent="." unique_id=1365081959]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.06486479, -0.11927037)
+[node name="BounceRay" type="RayCast3D" parent="ak47/Flashlight" unique_id=671059093]
+target_position = Vector3(0, 0, -8)
 
-[node name="BoltGrip" type="Marker3D" parent="." unique_id=1719606449]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.005130172, -0.23293394)
+[node name="BounceLight" type="OmniLight3D" parent="ak47/Flashlight" unique_id=19292846]
+light_color = Color(1, 0.9529412, 0.8627451, 1)
+light_energy = 1.8
+light_indirect_energy = 0.0
+light_specular = 0.6
+
+[node name="ShotOrigin" type="Marker3D" parent="ak47" unique_id=2025894115]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07962981, 1.8166173, 4.2358665)
+script = ExtResource("7_0di3f")
+
+[node name="ShotDetails" type="Node" parent="ak47/ShotOrigin" unique_id=490061168]
+script = ExtResource("8_ntrth")
+
+[node name="RearSight" type="Marker3D" parent="ak47" unique_id=1468746045]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07225379, 2.1882722, 1.2149984)
+
+[node name="FrontSight" type="Marker3D" parent="ak47" unique_id=281808453]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07639513, 2.127228, 4.016931)
+
+[node name="ShellOrigin" type="Marker3D" parent="ak47" unique_id=1694116108]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -0.1622273, 1.868931, 1.0469916)
+
+[node name="AmmoHUDAnchor" type="Marker3D" parent="ak47" unique_id=661239649]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.43186104, 1.776094, 0.8826288)
 
 [editable path="ak47"]

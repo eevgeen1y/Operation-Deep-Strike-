@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://cykoelugchl13"]
+
+[ext_resource type="Script" uid="uid://ce5qnbewn33tf" path="res://weapons/weapon_fx.gd" id="1_h8xnn"]
+[ext_resource type="PackedScene" uid="uid://d3eq4dxuiiobe" path="res://weapons/ak47.glb" id="2_jen1i"]
+[ext_resource type="Texture2D" uid="uid://bmoynbs4w0nvv" path="res://assets/weapons/ak47/textures/ak47.png" id="3_lrdr7"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5lqfb"]
+albedo_texture = ExtResource("3_lrdr7")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6ln0v"]
+albedo_texture = ExtResource("3_lrdr7")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d0db0"]
+albedo_texture = ExtResource("3_lrdr7")
+
+[node name="Rifle" type="Node3D" unique_id=849281275]
+script = ExtResource("1_h8xnn")
+bolt_travel = 0.15
+
+[node name="ak47" parent="." unique_id=705625444 instance=ExtResource("2_jen1i")]
+transform = Transform3D(-0.14500001, 0, -1.2676304e-08, 0, 0.14500001, 0, 1.2676304e-08, 0, -0.14500001, -0.010504633, -0.25285706, -0.06103444)
+
+[node name="Bolt" parent="ak47" index="0" unique_id=1684855519]
+transform = Transform3D(0.145, 2.6645353e-15, 0, 0, -6.3381513e-09, -0.145, -2.6645353e-15, 0.145, -6.3381513e-09, -1.1736281e-07, 0.21036506, 1.342474)
+layers = 2
+material_override = SubResource("StandardMaterial3D_5lqfb")
+cast_shadow = 3
+
+[node name="Magazine" parent="ak47" index="1" unique_id=1111612283]
+transform = Transform3D(0.145, 0, 0, 0, -6.3381513e-09, -0.145, 0, 0.145, -6.3381513e-09, 0, 0, 0)
+layers = 2
+material_override = SubResource("StandardMaterial3D_6ln0v")
+cast_shadow = 3
+
+[node name="Cartridge" parent="ak47/Magazine" index="0" unique_id=830255785]
+layers = 2
+cast_shadow = 3
+
+[node name="rdmobj00_002" parent="ak47" index="2" unique_id=1283375866]
+transform = Transform3D(0.145, 0, 0, 0, -6.3381513e-09, -0.145, 0, 0.145, -6.3381513e-09, 0, 0, 0)
+layers = 2
+material_override = SubResource("StandardMaterial3D_d0db0")
+cast_shadow = 3
+
+[node name="LeftHandTarget" type="Marker3D" parent="ak47" unique_id=399623110]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6391277e-07, 1.6482974, 1.8598915)
+
+[editable path="ak47"]
