@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://d13nepgjitkd0"]
+
+[ext_resource type="PackedScene" uid="uid://cvp2uhdswalku" path="res://props/booth.glb" id="1_t2nth"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_37h22"]
+size = Vector3(6.441128, 7.630432, 15.161713)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_g4j0k"]
+points = PackedVector3Array(-3.220564, -3.815216, -7.5808563, 3.220564, -3.815216, -7.5808563, -3.220564, -3.815216, 7.5808573, -3.220564, 3.815216, -7.5808563, 3.220564, 3.815216, -7.5808563, 3.220564, -3.815216, 7.5808573, -3.220564, 3.815216, 7.5808573, 3.220564, 3.815216, 7.5808573)
+
+[node name="Pricep" type="Node3D" unique_id=1789482487]
+
+[node name="Sketchfab_Scene" parent="." unique_id=1996922958 instance=ExtResource("1_t2nth")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.46571398, 0, -1.5064344)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=889865749]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.443655, 3.315216, -3.8383942)
+visible = false
+mesh = SubResource("BoxMesh_37h22")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D" unique_id=1986150476]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/StaticBody3D" unique_id=709565351]
+shape = SubResource("ConvexPolygonShape3D_g4j0k")

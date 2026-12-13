@@ -3,3 +3,4 @@
 export.cfg
 export_credentials.cfg
 .mono/
+*.tscn[0-9]*.tmp

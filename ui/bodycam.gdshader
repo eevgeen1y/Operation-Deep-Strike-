@@ -33,6 +33,16 @@ uniform float grain : hint_range(0.0, 0.1) = 0.005;
 uniform vec3 tint = vec3(1.0, 1.0, 1.0);
 
 
+// ---------- DIGITAL VIDEO ----------
+
+group_uniforms DigitalVideo;
+
+uniform float pixel_size : hint_range(1.0, 6.0, 1.0) = 2.0;
+uniform float shadow_noise : hint_range(0.0, 0.1) = 0.025;
+uniform float compression_strength : hint_range(0.0, 0.1) = 0.018;
+uniform float compression_block_size : hint_range(4.0, 32.0, 1.0) = 8.0;
+
+
 // ---------- LENS FRAME ----------
 
 group_uniforms Lens;
@@ -278,6 +288,11 @@ vec3 sample_aberrated(
 	float lod
 ) {
 
+	// Fast path when color separation is disabled.
+	if (aberration <= 0.0) {
+		return textureLod(screen_tex, safe_uv(uv, px), lod).rgb;
+	}
+
 	vec2 ab =
 		(uv * 2.0 - 1.0) *
 		aberration *
@@ -470,28 +485,30 @@ void fragment() {
 
 	float frame = floor(TIME * 24.0);
 
-	float row = floor(uv.y * 120.0);
+	if (damage > 0.0 && damage_glitch > 0.0) {
+		float row = floor(uv.y * 120.0);
 
-	float glitch_event = step(
-		0.88,
-		hash12(vec2(frame, 17.0))
-	);
+		float glitch_event = step(
+			0.88,
+			hash12(vec2(frame, 17.0))
+		);
 
-	float glitch_line = step(
-		0.94,
-		hash12(vec2(row, frame))
-	);
+		float glitch_line = step(
+			0.94,
+			hash12(vec2(row, frame))
+		);
 
-	float glitch_shift =
-		hash12(vec2(row, frame + 2.0)) -
-		0.5;
+		float glitch_shift =
+			hash12(vec2(row, frame + 2.0)) -
+			0.5;
 
-	duv.x +=
-		glitch_shift *
-		glitch_line *
-		glitch_event *
-		damage_glitch *
-		damage;
+		duv.x +=
+			glitch_shift *
+			glitch_line *
+			glitch_event *
+			damage_glitch *
+			damage;
+	}
 
 	duv = safe_uv(duv, px);
 
@@ -513,8 +530,14 @@ void fragment() {
 		edge_blur *
 		blur_radius;
 
+	// Pixel grid in screen-texture coordinates; keep mipmaps for optics.
+	vec2 pixel_step = px * max(pixel_size, 1.0);
+	vec2 pixel_uv = safe_uv(
+		(floor(duv / pixel_step) + 0.5) * pixel_step,
+		px
+	);
 	vec3 col = sample_aberrated(
-		duv,
+		pixel_uv,
 		px,
 		radial,
 		lod
@@ -530,7 +553,7 @@ void fragment() {
 			(0.002 + 0.014 * motion_blur);
 
 		vec3 motion_col = sample_motion(
-			duv,
+			pixel_uv,
 			px,
 			motion_dir
 		);
@@ -545,50 +568,28 @@ void fragment() {
 
 	// ---------- LIGHT SCATTERING ----------
 
-	vec3 scattered_light = textureLod(
-		screen_tex,
-		duv,
-		scatter_radius
-	).rgb;
-
-	float light_intensity = luma(
-		scattered_light
-	);
-
-	float bright_mask = smoothstep(
-		0.25,
-		0.85,
-		light_intensity
-	);
-
-	col +=
-		scattered_light *
-		bright_mask *
-		light_scatter;
-
-	float lum = luma(col);
-
-	col += scattered_light *
-		smoothstep(0.62, 1.0, lum) *
-		highlight_softness *
-		0.35;
+	vec3 scattered_light = vec3(0.0);
+	float light_intensity = 0.0;
+	bool dust_enabled = dirt_amount > 0.0 &&
+		(dust_darkness > 0.0 || (dirt_visibility > 0.0 && dust_glow > 0.0));
+	if (light_scatter > 0.0 || highlight_softness > 0.0 || dust_enabled) {
+		scattered_light = textureLod(screen_tex, duv, scatter_radius).rgb;
+		light_intensity = luma(scattered_light);
+		float bright_mask = smoothstep(0.25, 0.85, light_intensity);
+		col += scattered_light * bright_mask * light_scatter;
+		float lum = luma(col);
+		col += scattered_light * smoothstep(0.62, 1.0, lum) * highlight_softness * 0.35;
+	}
 
 
 	// ---------- AUTO EXPOSURE ----------
 
-	float key = scene_key();
-
-	float auto_exp = mix(
-		1.22,
-		0.84,
-		smoothstep(0.08, 1.0, key)
-	);
-
-	auto_exp = mix(
-		1.0,
-		auto_exp,
-		auto_exposure_strength
-	);
+	float auto_exp = 1.0;
+	if (auto_exposure_strength > 0.0) {
+		float key = scene_key();
+		auto_exp = mix(1.0, mix(1.22, 0.84,
+			smoothstep(0.08, 1.0, key)), auto_exposure_strength);
+	}
 
 
 	// ---------- COLOR GRADING ----------
@@ -623,60 +624,41 @@ void fragment() {
 	);
 
 
+	// ---------- DIGITAL VIDEO ----------
+	// Subtle simulated compression blocks (not a real video codec).
+	float shadow_mask = 1.0 - smoothstep(0.03, 0.45, luma(col));
+	if (compression_strength > 0.0) {
+		vec2 block_id = floor(FRAGCOORD.xy / max(compression_block_size, 1.0));
+		float block_noise = hash12(block_id + vec2(floor(TIME * 8.0), 17.0)) - 0.5;
+		col += vec3(block_noise * compression_strength * shadow_mask);
+	}
+
+
 	// ---------- LENS DUST ----------
 
-	// Пыль движется вместе с рамкой
-	vec2 dust_uv = uv - frame_shift;
-
-	dust_uv.x *= aspect;
-
-	vec2 dirt = dirt_mask(dust_uv);
-
-	float dust_core = dirt.x;
-	float dust_halo = dirt.y;
-
-	// Реакция загрязнений на освещение
-	float light_response = smoothstep(
-		dust_min_light,
-		0.45,
-		light_intensity
-	);
-
-	// Тёмные центры частиц
-	col *= 1.0 -
-		dust_core *
-		dirt_amount *
-		dust_darkness *
-		light_response;
-
-	// Рассеянные блики вокруг пылинок
-	vec3 dust_color = mix(
-		vec3(0.8, 0.85, 0.9),
-		scattered_light,
-		0.45
-	);
-
-	col +=
-		dust_color *
-		dust_halo *
-		dirt_amount *
-		dirt_visibility *
-		dust_glow *
-		light_response *
-		0.45;
+	float dust_core = 0.0;
+	float dust_halo = 0.0;
+	// Keep the debug mode working even when dirt is disabled.
+	float light_response = smoothstep(dust_min_light, 0.45, light_intensity);
+	if (debug_dust || (dust_enabled && light_response > 0.0)) {
+		vec2 dust_uv = uv - frame_shift;
+		dust_uv.x *= aspect;
+		vec2 dirt = dirt_mask(dust_uv);
+		dust_core = dirt.x;
+		dust_halo = dirt.y;
+		col *= 1.0 - dust_core * dirt_amount * dust_darkness * light_response;
+		vec3 dust_color = mix(vec3(0.8, 0.85, 0.9), scattered_light, 0.45);
+		col += dust_color * dust_halo * dirt_amount * dirt_visibility * dust_glow * light_response * 0.45;
+	}
 
 
 	// ---------- SENSOR NOISE ----------
 
-	float n = hash12(
-		FRAGCOORD.xy +
-		vec2(frame * 13.0, frame * 7.0)
-	) - 0.5;
-
-	col += n * (
-		grain +
-		damage * damage_noise
-	);
+	float noise_strength = grain + shadow_noise * shadow_mask + damage * damage_noise;
+	if (noise_strength > 0.0) {
+		float n = hash12(FRAGCOORD.xy + vec2(frame * 13.0, frame * 7.0)) - 0.5;
+		col += n * noise_strength;
+	}
 
 
 	// ---------- LENS FRAME ----------

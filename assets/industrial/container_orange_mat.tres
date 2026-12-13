@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://b2a1qio1nc4pw" path="res://assets/industrial/textures/PetiKemas_kontener_Normal.png" id="2_gt6yl"]
 
 [resource]
+albedo_color = Color(0.4149491, 0.4149491, 0.4149491, 1)
 albedo_texture = ExtResource("1_7b0iq")
 normal_enabled = true
 normal_texture = ExtResource("2_gt6yl")

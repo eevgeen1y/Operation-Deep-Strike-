@@ -14,32 +14,36 @@
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_vwlum"]
 shader = ExtResource("1_h4j2v")
-shader_parameter/distortion = 0.14000000665
-shader_parameter/edge_blur = 0.65
-shader_parameter/blur_radius = 1.6
+shader_parameter/distortion = 0.1200000057
+shader_parameter/edge_blur = 0.10000000475
+shader_parameter/blur_radius = 0.50000002375
 shader_parameter/aberration = 0.00999999977648
-shader_parameter/contrast = 0.92
-shader_parameter/saturation = 0.75
+shader_parameter/contrast = 1.0200000246999998
+shader_parameter/saturation = 0.950000045125
 shader_parameter/exposure = 1.0
-shader_parameter/auto_exposure_strength = 0.55
-shader_parameter/black_lift = 0.012
+shader_parameter/auto_exposure_strength = 0.0
+shader_parameter/black_lift = 0.0050000002375
 shader_parameter/highlight_softness = 0.22
-shader_parameter/grain = 0.012
-shader_parameter/tint = Vector3(0.95, 1, 0.95)
-shader_parameter/lens_frame_strength = 1.0000000475
-shader_parameter/lens_frame_size = 1.12000004854186
-shader_parameter/lens_frame_softness = 0.12000000500148
+shader_parameter/grain = 0.006000000285
+shader_parameter/tint = Vector3(1, 1, 1)
+shader_parameter/pixel_size = 1.0
+shader_parameter/shadow_noise = 0.01200000057
+shader_parameter/compression_strength = 0.0050000002375
+shader_parameter/compression_block_size = 8.0
+shader_parameter/lens_frame_strength = 1.0
+shader_parameter/lens_frame_size = 1.10000004759186
+shader_parameter/lens_frame_softness = 0.15000000642648
 shader_parameter/lens_offset = Vector2(0, 0)
-shader_parameter/lens_drift = 0.018000000855
-shader_parameter/dirt_amount = 0.55
-shader_parameter/dirt_visibility = 0.65
+shader_parameter/lens_drift = 0.00400000019
+shader_parameter/dirt_amount = 0.2000000095
+shader_parameter/dirt_visibility = 0.350000016625
 shader_parameter/dust_scale = 85.0
-shader_parameter/dust_glow = 0.85
-shader_parameter/dust_darkness = 0.25
-shader_parameter/dust_min_light = 0.08
+shader_parameter/dust_glow = 0.650000030875
+shader_parameter/dust_darkness = 0.150000007125
+shader_parameter/dust_min_light = 0.150000007125
 shader_parameter/debug_dust = false
-shader_parameter/light_scatter = 0.09
-shader_parameter/scatter_radius = 3.5
+shader_parameter/light_scatter = 0.0800000038
+shader_parameter/scatter_radius = 4.00000019
 shader_parameter/rolling_shutter = 0.0
 shader_parameter/rolling_frequency = 85.0
 shader_parameter/motion_vec = Vector2(0, 0)
@@ -47,6 +51,18 @@ shader_parameter/motion_blur = 0.0
 shader_parameter/stage = 0
 shader_parameter/damage_noise = 0.045
 shader_parameter/damage_glitch = 0.012
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8kg7c"]
+bg_color = Color(0, 0, 0, 0.60784316)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wwdad"]
+bg_color = Color(4.9815326e-06, 0.3901408, 0.06406524, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0, 0.2627451, 0, 1)
+border_blend = true
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_j3pel"]
 shader = ExtResource("8_4125j")
@@ -132,44 +148,48 @@ mouse_filter = 2
 script = ExtResource("2_sr0nf")
 
 [node name="RecLabel" type="Label" parent="HUD/Root" unique_id=355197563]
-layout_mode = 0
+layout_mode = 1
 offset_left = 24.0
 offset_top = 32.0
 offset_right = 89.0
 offset_bottom = 72.0
 theme_override_colors/font_color = Color(1, 0, 0, 1)
 theme_override_fonts/font = ExtResource("7_4v102")
-theme_override_font_sizes/font_size = 32
+theme_override_font_sizes/font_size = 50
 text = "● REC"
 
 [node name="TimeLabel" type="Label" parent="HUD/Root" unique_id=1004216337]
 layout_mode = 0
-offset_left = 864.0
-offset_top = 34.0
-offset_right = 959.0
-offset_bottom = 68.0
+offset_left = 1121.0
+offset_top = 39.0
+offset_right = 1296.0
+offset_bottom = 104.0
 theme_override_fonts/font = ExtResource("7_4v102")
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 36
 text = "00:00:00"
 
 [node name="DateLabel" type="Label" parent="HUD/Root" unique_id=500690704]
-layout_mode = 0
-offset_left = 23.0
-offset_top = 488.0
-offset_right = 146.0
-offset_bottom = 522.0
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 36.0
+offset_top = -67.0
+offset_right = 254.0
+offset_bottom = -2.0
+grow_vertical = 0
 theme_override_fonts/font = ExtResource("7_4v102")
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 36
 text = "23.12.2006"
 
 [node name="ObjectiveLabel" type="Label" parent="HUD/Root" unique_id=936271313]
 layout_mode = 0
-offset_left = 22.0
-offset_top = 86.0
-offset_right = 62.0
-offset_bottom = 109.0
+offset_left = 27.0
+offset_top = 176.0
+offset_right = 67.0
+offset_bottom = 264.0
 theme_override_fonts/font = ExtResource("7_4v102")
-theme_override_font_sizes/font_size = 16
+theme_override_font_sizes/font_size = 26
 text = "-"
 
 [node name="PlantBar" type="ProgressBar" parent="HUD/Root" unique_id=1775403523]
@@ -179,13 +199,16 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -80.0
+offset_left = -257.0
 offset_top = -88.0
-offset_right = 80.0
+offset_right = 257.0
 offset_bottom = -61.0
 grow_horizontal = 2
 grow_vertical = 0
-fill_mode = 2
+theme_override_font_sizes/font_size = 36
+theme_override_styles/background = SubResource("StyleBoxFlat_8kg7c")
+theme_override_styles/fill = SubResource("StyleBoxFlat_wwdad")
+show_percentage = false
 
 [node name="EndLabel" type="Label" parent="HUD/Root" unique_id=2013089865]
 layout_mode = 1
@@ -202,7 +225,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(1, 0, 0, 1)
 theme_override_fonts/font = ExtResource("7_4v102")
-theme_override_font_sizes/font_size = 32
+theme_override_font_sizes/font_size = 36
 text = "end"
 
 [node name="AmmoDisplay" type="VBoxContainer" parent="HUD/Root" unique_id=1540369182]
